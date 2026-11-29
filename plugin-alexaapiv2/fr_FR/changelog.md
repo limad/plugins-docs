@@ -17,6 +17,10 @@ Changelog Alexa-Premium
 
 ## Version en cours de développement
 
+### 29/11/2026
+
+*   **Nouveautés et corrections** : nouvelle option « Forcer la lecture directe » dans la configuration d'un équipement SmartHome, pour les capteurs dont la valeur n'arrive dans Jeedom que quand l'app Alexa affiche l'appareil (ex. thermomètre Govee) ; plus lente, à réserver aux appareils qui en ont besoin ; le réglage « Auto-actualisation » par équipement, qui n'était plus pris en compte, est retiré : seule la fréquence définie dans la configuration du plugin s'applique
+
 ### 25/11/2026
 
 *   **Nouveautés** : nouvelle commande « Transcrire » sur Alexa System : un court fichier audio (moins de 8 secondes) est converti en texte par Alexa, sans rien déclencher dans la maison ; le texte arrive dans la commande « Transcription » (nécessite le skill Frida) ; un bouton micro sur le widget permet aussi de dicter directement (micro du navigateur en HTTPS, sinon choix d'un fichier audio)
