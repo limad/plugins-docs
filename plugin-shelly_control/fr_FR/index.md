@@ -65,6 +65,12 @@ n'y a rien à créer manuellement.
   >gestion pour le signaler.
 - **Gen2/Gen3/Gen4** : connexion WebSocket sortante autorisée entre le démon et l'appareil (port
   HTTP standard de l'appareil, 80 par défaut).
+- **Gen2/Gen3/Gen4 sur batterie** (Plus H&T, Plus Smoke, H&T Gen3, Flood Gen4…) : endormis la
+  plupart du temps, ces appareils se connectent **eux-mêmes** à Jeedom à leur réveil. Dans
+  l'interface web de l'appareil (**Settings > Outbound WebSocket**), activez la connexion vers
+  `ws://IP_DE_JEEDOM:45118/api/shelly/ws` (port modifiable dans la configuration du plugin,
+  « Port WebSocket appareils sur batterie », puis redémarrer le démon). Ce port doit être
+  joignable depuis le réseau des appareils.
 - **Découverte mDNS** : le serveur Jeedom et les appareils Shelly doivent être sur un réseau qui
   laisse passer le multicast mDNS (pas de VLAN cloisonné entre eux) pour que la découverte
   automatique fonctionne ; sans cela, l'ajout reste possible manuellement par adresse IP.
