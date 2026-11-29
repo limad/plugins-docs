@@ -19,6 +19,13 @@ lang: en_US
 
 ---
 
+## 29/11/2026
+
+### New features
+
+- **Run a scenario without AI**: "lance le scénario Bonne nuit" (or exécute, déclenche, démarre) runs the scenario directly, without calling the AI (0 tokens, instant reply). The sentence must contain the word "scénario" and the full name of a single active scenario allowed in the whitelist; a partial name, two scenarios with the same name or an alarm scenario go through the AI as before.
+- **Simple actions without AI**: "arrête", "coupe" and "stoppe" switch a device off, like "éteins".
+
 ## 25/11/2026
 
 ### New features
