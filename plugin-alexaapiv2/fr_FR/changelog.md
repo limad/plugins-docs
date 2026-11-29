@@ -17,6 +17,10 @@ Changelog Alexa-Premium
 
 ## Version en cours de développement
 
+*   Aucune nouveauté pour le moment.
+
+## Version stable
+
 ### 29/11/2026
 
 *   **Nouveautés et corrections** : nouvelle option « Forcer la lecture directe » dans la configuration d'un équipement SmartHome, pour les capteurs dont la valeur n'arrive dans Jeedom que quand l'app Alexa affiche l'appareil (ex. thermomètre Govee) ; plus lente, à réserver aux appareils qui en ont besoin ; le réglage « Auto-actualisation » par équipement, qui n'était plus pris en compte, est retiré : seule la fréquence définie dans la configuration du plugin s'applique
