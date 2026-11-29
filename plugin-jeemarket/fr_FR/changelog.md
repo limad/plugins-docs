@@ -13,6 +13,7 @@ pluginId: jeemarket
 
 # 29/11/2026
 
+- Nouveau **panel Statistiques** (menu Accueil, à activer avec **Afficher le panneau desktop** sur la page du plugin) : pour le mois choisi, chiffres clés (gains et évolution, projection de fin de mois, ventes, moyenne par jour, meilleur jour, plugin n°1, soldes) et graphiques des gains par jour, par jour et par plugin, répartition par plugin et 12 derniers mois
 - **Panneau mobile** : avec les fonctions GitHub, chaque plugin affiche son dernier état GitHub connu (badges CI par branche, commits à promouvoir, issues, PR, Dependabot, alertes), un bouton **GitHub** relit tous les dépôts (lecture seule) et un tri **GitHub à traiter** les classe par urgence
 - Modale **Suivi GitHub** : nouvelle option **Dépôts de documentation** (configuration du plugin) pour suivre aussi les dépôts de vos docs (CI, issues, PR, Dependabot). Suggestion de la communauté
 - Nouveau **panneau mobile** (application Jeedom, à activer avec **Afficher le panneau mobile** sur la page du plugin) : soldes, gains par période et, pour chaque plugin, gains du mois / de l'année et versions **bêta** / **stable** avec l'écart entre elles. Recherche et tri, lecture seule. Suggestion de la communauté

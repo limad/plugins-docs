@@ -108,6 +108,17 @@ Vue compacte pour téléphone, dans l'application mobile Jeedom (menu des pannea
 
 Les promotions GitHub et le **Forcer MAJ** du Market restent réservés à l'interface desktop.
 
+#### 5 sexies - Panel « Statistiques » (desktop)
+Page de synthèse des ventes, dans le menu **Accueil** de Jeedom. À activer dans la page du plugin : **Afficher le panneau desktop**. En lecture seule, depuis le cache rempli par le rafraîchissement horaire (aucune requête au Market à l'ouverture) ; le bouton **Actualiser** relit le Market tout de suite et le panel se met aussi à jour seul quand le rafraîchissement horaire change les gains ou les soldes.
+- choix du **mois** (liste ou flèches, 12 mois d'historique plus le mois en cours) ;
+- **chiffres clés** : gains du mois et évolution par rapport au mois précédent (à date pour le mois en cours), **projection** de fin de mois au rythme actuel, nombre de **ventes** et gain moyen par vente, **moyenne par jour** et jours avec ventes, **meilleur jour**, **plugin n°1** et sa part, solde **en cours** / **versé** ;
+- **Gains par jour** : colonnes par jour, moyenne du mois, cumul du mois et cumul du mois précédent pour comparer ;
+- **Gains par jour et par plugin** : colonnes empilées (les 6 premiers plugins du mois, les autres regroupés) ;
+- **Répartition par plugin** du mois (montant et part) ;
+- **12 derniers mois** : gains et nombre de ventes par mois ; un clic sur un mois l'affiche.
+
+Les montants sont la part développeur (« Solde dû ») et excluent les **plugins exclus des gains** de l'équipement.
+
 #### 6 - Santé et liens
 Sur la page du plugin : **Santé** affiche pour chaque équipement les contrôles (activation, identifiants, dernier refresh réussi ou en échec, fraîcheur des données, alertes et commande d'alerte), les soldes et gains en direct et les gains par plugin, avec un bouton d'actualisation. **Liens** regroupe l'espace développeur du Market, la liste de vos plugins, la documentation, le changelog et la Community. **Assistance** ouvre une demande d'aide pré-remplie sur le forum.
 
