@@ -27,7 +27,7 @@ lang: en_US
 
 ### 29/11/2026
 
-- **New features and fixes**: new "Force direct read" option in the configuration of a SmartHome equipment, for sensors whose value only reaches Jeedom when the Alexa app displays the device (e.g. Govee thermometer); slower, only use it for devices that need it; the per-equipment "Auto-refresh" setting, which was no longer applied, is removed: only the frequency set in the plugin configuration applies
+- **New features and fixes**: new "Force direct read" option in the configuration of a SmartHome equipment, for sensors whose value only reaches Jeedom when the Alexa app displays the device (e.g. Govee thermometer); slower, only use it for devices that need it; the per-equipment "Auto-refresh" setting, which was no longer applied, is removed: only the frequency set in the plugin configuration applies; the page of a SmartHome equipment shows its manufacturer, category and dates (added to Alexa, last scan) again
 
 ### 25/11/2026
 
