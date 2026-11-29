@@ -21,6 +21,10 @@ lang: en_US
 
 ## Version in development
 
+### 29/11/2026
+
+- **New features and fixes**: new "Force direct read" option in the configuration of a SmartHome equipment, for sensors whose value only reaches Jeedom when the Alexa app displays the device (e.g. Govee thermometer); slower, only use it for devices that need it; the per-equipment "Auto-refresh" setting, which was no longer applied, is removed: only the frequency set in the plugin configuration applies
+
 ### 25/11/2026
 
 - **New**: new "Transcrire" (transcribe) command on Alexa System: a short audio file (under 8 seconds) is turned into text by Alexa, without triggering anything in the house; the text arrives in the "Transcription" command (requires the Frida skill); a microphone button on the widget also lets you dictate directly (browser microphone over HTTPS, otherwise pick an audio file)
