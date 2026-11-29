@@ -25,6 +25,7 @@ lang: en_US
 
 - **Run a scenario without AI**: "lance le scénario Bonne nuit" (or exécute, déclenche, démarre) runs the scenario directly, without calling the AI (0 tokens, instant reply). The sentence must contain the word "scénario" and the full name of a single active scenario allowed in the whitelist; a partial name, two scenarios with the same name or an alarm scenario go through the AI as before.
 - **Simple actions without AI**: "arrête", "coupe" and "stoppe" switch a device off, like "éteins".
+- **Simple actions without AI from another plugin**: requests sent to the default MCP client by another plugin (a voice assistant, for example) also use simple actions without AI. "Allume la lumière du salon" or "lance le scénario Bonne nuit" run directly, without calling the AI and without waiting for the one-request-every-2-seconds limit.
 
 ## 25/11/2026
 

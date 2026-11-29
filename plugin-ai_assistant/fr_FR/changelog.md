@@ -56,6 +56,7 @@ lang: fr_FR
 
 - **Lancer un scénario sans IA** : « lance le scénario Bonne nuit » (ou exécute, déclenche, démarre) lance le scénario directement, sans appeler l'IA (0 token, réponse immédiate). Il faut le mot « scénario » et le nom complet d'un seul scénario actif autorisé dans la liste blanche ; un nom partiel, deux scénarios du même nom ou un scénario d'alarme passent par l'IA comme avant.
 - **Actions simples sans IA** : « arrête », « coupe » et « stoppe » éteignent un équipement, comme « éteins ».
+- **Actions simples sans IA depuis un autre plugin** : les demandes envoyées au client MCP par défaut par un autre plugin (assistant vocal, par exemple) profitent aussi des actions simples sans IA. « Allume la lumière du salon » ou « lance le scénario Bonne nuit » s'exécutent directement, sans appel à l'IA et sans attendre la limite d'une requête toutes les 2 secondes.
 
 ## 25/11/2026
 
