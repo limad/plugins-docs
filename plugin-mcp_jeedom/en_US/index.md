@@ -413,6 +413,7 @@ Good to know:
 - An Operator only manages devices of the whitelist; administrators manage all devices.
 - Scenarios containing PHP code or a box restart/shutdown are reserved to Super-administrators.
 - A Super-administrator's shell can be limited to a list of commands (`|`-separated, `*` wildcard). Command-chaining characters (`;`, `&`, `|`, `` ` ``, `$`, `<`, `>`…) are then refused.
+- **Dev mode** (Super-administrator only): in **Token management**, the token menu offers "Dev mode: all devices" (with confirmation; the token then shows a "Dev mode" badge). The token can read, control and search **all devices**, including those outside the whitelist or just created by the AI. The **whitelist is never modified**, so other tokens keep exactly the same access. Overall views (full home state, device list, reports, cameras) stay limited to the whitelist: no extra tokens spent. The option is dropped if the token changes role, and calls made in dev mode are marked `DEV` in the audit log.
 - **OAuth** (claude.ai, ChatGPT, Le Chat…): a **Jeedom administrator** picks, during authorization, the token whose role the client takes over. Changing or disabling that token applies right away to the OAuth client.
 - Secret files (database credentials, OAuth tokens, private keys) are never readable, whatever the role.
 - The former "guest" role no longer exists. For a consultation-only access, use a **Limited user** token.
