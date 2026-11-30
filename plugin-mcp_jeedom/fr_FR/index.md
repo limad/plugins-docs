@@ -374,6 +374,16 @@ Chaque client IA se connecte avec son propre **token**, créé dans **Gestion de
 
 Chaque client ne voit que les outils autorisés pour son rôle. Un changement de rôle, une désactivation ou une suppression de token s'applique **immédiatement**, sans redémarrer le daemon.
 
+### Mode dev (super-administrateur)
+
+Un token **Super-administrateur** peut passer en **mode dev** : menu du token dans **Gestion des tokens**, « Mode dev : tous les équipements » (avec confirmation ; le token affiche alors un badge « Mode dev »). Pratique quand l'IA crée ou configure des équipements : elle peut les lire, les piloter et les retrouver sans les ajouter à la whitelist.
+
+- Lecture, pilotage et recherche portent sur **tous les équipements**, whitelist ou non.
+- La **whitelist n'est jamais modifiée** : les autres tokens gardent exactement le même accès.
+- Les vues d'ensemble (état complet de la maison, liste des équipements, rapports, caméras) restent limitées à la whitelist : pas de tokens consommés en plus.
+- L'option disparaît si le token change de rôle ; elle est refusée aux autres rôles.
+- Les appels faits en mode dev sont marqués `DEV` dans le journal d'audit.
+
 ### Niveau maximum autorisé
 
 Dans l'onglet **Capacités globales**, le **Niveau maximum autorisé** plafonne toute la box, quel que soit le rôle des tokens :

@@ -19,6 +19,10 @@ lang: fr_FR
 
 ---
 
+## 30/11/2026
+
+- **Mode dev pour les tokens Super-administrateur** : nouvelle option dans le menu du token (« Mode dev : tous les équipements »). Le token lit, pilote et recherche tous les équipements, y compris hors whitelist ou tout juste créés par l'IA, sans avoir à les ajouter. La whitelist n'est jamais modifiée : les autres tokens ne sont pas concernés. Les vues d'ensemble (état complet, liste des équipements, rapports, caméras) restent limitées à la whitelist, sans surcoût en tokens. L'option tombe si le token change de rôle ; les appels sont marqués `DEV` dans le journal d'audit. Voir [Mode dev](https://limad.github.io/plugins-docs/plugin-mcp_jeedom#mode-dev-super-administrateur).
+
 ## 21/11/2026
 
 - **Fenêtre « Configurer un client IA »** : configurations revues client par client sur leur documentation officielle.

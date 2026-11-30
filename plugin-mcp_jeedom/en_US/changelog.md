@@ -19,6 +19,10 @@ lang: en_US
 
 ---
 
+## 30/11/2026
+
+- **Dev mode for Super-administrator tokens**: new option in the token menu ("Dev mode: all devices"). The token reads, controls and searches all devices, including those outside the whitelist or just created by the AI, without adding them. The whitelist is never modified: other tokens are not affected. Overall views (full state, device list, reports, cameras) stay limited to the whitelist, with no extra token cost. The option is dropped if the token changes role; calls are marked `DEV` in the audit log.
+
 ## 21/11/2026
 
 - **"Configure an AI client" window**: configurations checked client by client against their official documentation.
