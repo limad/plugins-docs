@@ -24,6 +24,7 @@ lang: en_US
 ### New features
 
 - **Voice device: "Unlock" command**: a voice device (phone running the AIA Voix app) has a new "Unlock" command, usable on the dashboard and in scenarios. It unlocks the phone screen by entering its code or drawing its pattern. The code stays on the phone, the "Allow Jeedom to unlock this phone" option is off by default, and an order not run within one minute is dropped.
+- **Voice device: unlock result in Jeedom**: two new info commands, "Unlock result" ("Pending", "Succeeded", "Failed: reason", "Refused: reason" or "Expired: device unreachable") and "Last unlock" (date and time). They show on the dashboard and can be used as a condition in a scenario.
 
 ### Fixes
 

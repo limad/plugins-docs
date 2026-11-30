@@ -56,6 +56,7 @@ lang: fr_FR
 ### ✨ Nouveautés
 
 - **Appareil vocal : commande « Déverrouiller »** : l'équipement d'un appareil vocal (téléphone avec l'application AIA Voix) a une nouvelle commande « Déverrouiller », utilisable sur le dashboard et dans un scénario. Elle déverrouille l'écran du téléphone en saisissant son code ou en dessinant son schéma. Le code reste sur le téléphone, l'option « Autoriser Jeedom à déverrouiller ce téléphone » est désactivée par défaut, et un ordre non exécuté au bout d'une minute est abandonné.
+- **Appareil vocal : résultat du déverrouillage dans Jeedom** : deux nouvelles commandes info, « Résultat du déverrouillage » (« En attente », « Réussi », « Échoué : motif », « Refusé : motif » ou « Expiré : appareil injoignable ») et « Dernier déverrouillage » (date et heure). Elles s'affichent sur le dashboard et servent de condition dans un scénario.
 
 ### 🐛 Corrections
 
