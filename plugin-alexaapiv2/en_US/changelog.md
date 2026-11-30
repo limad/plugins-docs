@@ -21,7 +21,9 @@ lang: en_US
 
 ## Version in development
 
-- Nothing new for now.
+### 30/11/2026
+
+- **New features and fixes**: the Frida skill is now called Nova everywhere in the plugin; new "Screen after a reply" option (Skills and AI tab) to choose what an Echo Show displays after a Nova reply: the skill screen, the page that was open, or nothing (redeploy Nova to apply it); redeploying now finds the existing skill instead of creating a second one; the "Transcribe" widget now uses the iso widget style
 
 ## Stable version
 
