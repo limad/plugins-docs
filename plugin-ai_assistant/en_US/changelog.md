@@ -25,6 +25,10 @@ lang: en_US
 
 - **Voice device: "Unlock" command**: a voice device (phone running the AIA Voix app) has a new "Unlock" command, usable on the dashboard and in scenarios. It unlocks the phone screen by entering its code or drawing its pattern. The code stays on the phone, the "Allow Jeedom to unlock this phone" option is off by default, and an order not run within one minute is dropped.
 
+### Fixes
+
+- **Dictation and voice mode**: a noise, a chime or silence no longer adds a made-up word to the message ("you", "Спасибо.", text in another alphabet than your language). A speaker that chimes before asking a question no longer leaves "you" in front of it.
+
 ## 29/11/2026
 
 ### New features
