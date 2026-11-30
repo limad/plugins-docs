@@ -19,6 +19,7 @@ lang: fr_FR
 
 ## Sommaire
 
+- [30/11/2026](#30112026)
 - [29/11/2026](#29112026)
 - [25/11/2026](#25112026)
 - [20/11/2026](#20112026)
@@ -49,6 +50,12 @@ lang: fr_FR
 - [20/03/2026](#20032026)
 - [31/12/2025](#31122025)
 - [21/12/2025](#21122025)
+
+## 30/11/2026
+
+### ✨ Nouveautés
+
+- **Appareil vocal : commande « Déverrouiller »** : l'équipement d'un appareil vocal (téléphone avec l'application AIA Voix) a une nouvelle commande « Déverrouiller », utilisable sur le dashboard et dans un scénario. Elle déverrouille l'écran du téléphone en saisissant son code ou en dessinant son schéma. Le code reste sur le téléphone, l'option « Autoriser Jeedom à déverrouiller ce téléphone » est désactivée par défaut, et un ordre non exécuté au bout d'une minute est abandonné.
 
 ## 29/11/2026
 
