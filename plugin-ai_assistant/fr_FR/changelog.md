@@ -19,6 +19,7 @@ lang: fr_FR
 
 ## Sommaire
 
+- [30/11/2026](#30112026)
 - [29/11/2026](#29112026)
 - [25/11/2026](#25112026)
 - [20/11/2026](#20112026)
@@ -49,6 +50,12 @@ lang: fr_FR
 - [20/03/2026](#20032026)
 - [31/12/2025](#31122025)
 - [21/12/2025](#21122025)
+
+## 30/11/2026
+
+### 🐛 Corrections
+
+- **Dictée et mode vocal** : un bruit, un carillon ou un silence n'ajoute plus de mot inventé au message (« you », « Спасибо. », un texte dans un autre alphabet que votre langue). Une enceinte qui sonne avant de poser une question ne laisse plus « you » devant la question.
 
 ## 29/11/2026
 

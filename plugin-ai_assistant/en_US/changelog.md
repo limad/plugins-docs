@@ -19,6 +19,12 @@ lang: en_US
 
 ---
 
+## 30/11/2026
+
+### Fixes
+
+- **Dictation and voice mode**: a noise, a chime or silence no longer adds a made-up word to the message ("you", "Спасибо.", text in another alphabet than your language). A speaker that chimes before asking a question no longer leaves "you" in front of it.
+
 ## 29/11/2026
 
 ### New features
