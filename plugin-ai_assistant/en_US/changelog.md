@@ -24,10 +24,15 @@ lang: en_US
 ### New features
 
 - **Voice device: "Unlock" command**: a voice device (phone running the AIA Voix app) has a new "Unlock" command, usable on the dashboard and in scenarios. It unlocks the phone screen by entering its code or drawing its pattern. The code stays on the phone, the "Allow Jeedom to unlock this phone" option is off by default, and an order not run within one minute is dropped.
+- **Unlock: result shown in Jeedom**: two new info commands on the voice device, "Unlock result" (Pending, Succeeded, Failed, Refused, or Expired when the phone does not answer) and "Last unlock".
+- **Misheard scenario name**: when "lance le scénario …" matches no name but clearly sounds like one ("et ses vocales" for "Essai vocal"), the assistant asks "Did you mean the scenario « Essai vocal »?" without running anything or calling the AI. Answer "oui" within 2 minutes to run it, "non" to drop it. Sensitive scenarios (alarm, gate…) are never suggested.
 
 ### Fixes
 
 - **Dictation and voice mode**: a noise, a chime or silence no longer adds a made-up word to the message ("you", "Спасибо.", text in another alphabet than your language). A speaker that chimes before asking a question no longer leaves "you" in front of it.
+- **Claude 5 (Sonnet 5, Opus 5.5, Haiku 5.5…)**: an answer could come back empty after a long wait, the model's reasoning having used the whole length allowed. It now has enough room, and if the limit is still reached, the assistant says so instead of answering nothing.
+- **Claude Sonnet 5.5 and Opus 5.5 as MCP client**: the first request no longer fails (these models refuse forced tool calls; the assistant switches to free tool calls and remembers it).
+- **Voice devices and push notifications**: a storage file that became unreadable (permissions) is no longer replaced by an empty file; paired devices and subscriptions are kept.
 
 ## 29/11/2026
 

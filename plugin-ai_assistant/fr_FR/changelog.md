@@ -56,10 +56,15 @@ lang: fr_FR
 ### ✨ Nouveautés
 
 - **Appareil vocal : commande « Déverrouiller »** : l'équipement d'un appareil vocal (téléphone avec l'application AIA Voix) a une nouvelle commande « Déverrouiller », utilisable sur le dashboard et dans un scénario. Elle déverrouille l'écran du téléphone en saisissant son code ou en dessinant son schéma. Le code reste sur le téléphone, l'option « Autoriser Jeedom à déverrouiller ce téléphone » est désactivée par défaut, et un ordre non exécuté au bout d'une minute est abandonné.
+- **Déverrouillage : résultat visible dans Jeedom** : deux nouvelles infos sur l'équipement de l'appareil vocal, « Résultat du déverrouillage » (En attente, Réussi, Échoué, Refusé, ou Expiré si le téléphone ne répond pas) et « Dernier déverrouillage ».
+- **Scénario au nom mal compris** : quand « lance le scénario … » ne correspond à aucun nom mais ressemble nettement à l'un d'eux à l'oreille (« et ses vocales » pour « Essai vocal »), l'assistant demande « Voulez-vous dire le scénario « Essai vocal » ? », sans rien lancer ni appeler l'IA. Répondez « oui » dans les 2 minutes pour le lancer, « non » pour abandonner. Les scénarios sensibles (alarme, portail…) ne sont jamais proposés.
 
 ### 🐛 Corrections
 
 - **Dictée et mode vocal** : un bruit, un carillon ou un silence n'ajoute plus de mot inventé au message (« you », « Спасибо. », un texte dans un autre alphabet que votre langue). Une enceinte qui sonne avant de poser une question ne laisse plus « you » devant la question.
+- **Claude 5 (Sonnet 5, Opus 5.5, Haiku 5.5…)** : une réponse pouvait arriver vide après une longue attente, la réflexion du modèle ayant pris toute la longueur permise. Elle a maintenant assez de place, et si la limite est quand même atteinte, l'assistant le dit au lieu de ne rien répondre.
+- **Claude Sonnet 5.5 et Opus 5.5 en client MCP** : la première requête n'échoue plus (ces modèles refusent l'appel d'outil forcé ; l'assistant passe en appel libre et s'en souvient).
+- **Appareils vocaux et notifications push** : un fichier de stockage devenu illisible (droits) n'est plus remplacé par un fichier vide ; les appareils appairés et les abonnements sont conservés.
 
 ## 29/11/2026
 
