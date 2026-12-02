@@ -21,6 +21,10 @@ lang: en_US
 
 ## Version in development
 
+### 02/12/2026
+
+- **New features and fixes**: new "Exclude from the SmartHome cron" option on a SmartHome device page: the device is no longer refreshed automatically but still receives its states in real time, and its Refresh command can still be used (for example from a scenario)
+
 ### 30/11/2026
 
 - **New features and fixes**: the Frida skill is now called Nova everywhere in the plugin; new "Screen after a reply" option (Skills and AI tab) to choose what an Echo Show displays after a Nova reply: the skill screen, the page that was open, or nothing (redeploy Nova to apply it); redeploying now finds the existing skill instead of creating a second one; the "Transcribe" widget now uses the iso widget style
