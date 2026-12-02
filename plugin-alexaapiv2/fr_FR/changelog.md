@@ -17,6 +17,10 @@ Changelog Alexa-Premium
 
 ## Version en cours de développement
 
+### 02/12/2026
+
+*   **Nouveautés et corrections** : nouvelle option « Exclure du cron SmartHome » dans la fiche d'un équipement SmartHome : l'équipement n'est plus actualisé automatiquement mais reçoit toujours ses états en temps réel, et sa commande Rafraîchir reste utilisable (par exemple depuis un scénario)
+
 ### 30/11/2026
 
 *   **Nouveautés et corrections** : le skill Frida s'appelle désormais Nova partout dans le plugin ; nouvelle option « Écran après une réponse » (onglet Skills et IA) pour choisir ce qu'affiche un Echo Show après une réponse de Nova : l'écran du skill, la page qui était ouverte, ou rien (redéployer Nova pour l'appliquer) ; le redéploiement retrouve le skill existant au lieu d'en créer un second ; le widget « Transcrire » prend le style des widgets iso
