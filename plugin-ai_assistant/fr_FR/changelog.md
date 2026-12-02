@@ -19,6 +19,7 @@ lang: fr_FR
 
 ## Sommaire
 
+- [01/12/2026](#01122026)
 - [30/11/2026](#30112026)
 - [29/11/2026](#29112026)
 - [25/11/2026](#25112026)
@@ -50,6 +51,12 @@ lang: fr_FR
 - [20/03/2026](#20032026)
 - [31/12/2025](#31122025)
 - [21/12/2025](#21122025)
+
+## 01/12/2026
+
+### ✨ Nouveautés
+
+- **Déverrouillage : service réactivé automatiquement** : quand Android retire le service de déverrouillage de l'application AIA Voix (arrêt forcé de l'application), celle-ci le remet toute seule à son prochain démarrage, à l'ouverture de l'écran ou au redémarrage du téléphone. Il faut que le service ait été activé une fois et que la permission `WRITE_SECURE_SETTINGS` soit accordée. Un service désactivé à la main dans les réglages d'accessibilité n'est pas réactivé.
 
 ## 30/11/2026
 
