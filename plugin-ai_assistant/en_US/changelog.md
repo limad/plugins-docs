@@ -19,6 +19,12 @@ lang: en_US
 
 ---
 
+## 01/12/2026
+
+### New features
+
+- **Unlock: service re-enabled automatically**: when Android removes the unlock service from the AIA Voix app (after a force stop), the app turns it back on by itself at its next start, when its screen opens or when the phone restarts. The service must have been enabled once and the `WRITE_SECURE_SETTINGS` permission granted. A service turned off by hand in the accessibility settings is not re-enabled.
+
 ## 30/11/2026
 
 ### New features
