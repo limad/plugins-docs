@@ -9,6 +9,15 @@ pluginId: ai_proxy
 
 ## Version en cours de développement
 
+### 03/12/2026
+
+- **Nouveautés et corrections** : combinaisons de modèles (un nom qui essaie plusieurs modèles dans l'ordre jusqu'à ce que l'un réponde), réglables dans la fenêtre des modèles ; quand un compte est refusé par son fournisseur, il est mis en pause et la requête passe aussitôt sur un autre compte ; l'historique des statistiques des comptes Gemini, Copilot et Mistral n'est plus perdu au redémarrage ; un appel d'outil imposé par son nom fonctionne avec les modèles ChatGPT/Codex ; les consignes « developer » de l'API Responses sont prises en compte ; une image passée en simple adresse est acceptée.
+- **Sécurité et fiabilité** : un appareil du réseau local sans clé API ne peut plus saturer la mémoire de la passerelle avec un envoi volumineux ; une erreur inattendue ne fait plus tomber le démon ; un appel OAuth bloqué ne fige plus le rafraîchissement des comptes ; un compte Gemini ne perd plus son adresse après un incident passager chez Google ; les jetons ne peuvent plus être tronqués par une coupure de courant ; une faute de frappe dans la liste blanche IP n'empêche plus le démarrage ; la clé API n'apparaît plus dans les journaux ; dépendances mises à jour (avis de sécurité corrigés).
+
+### 27/11/2026
+
+- **Nouveautés et corrections** : synthèse vocale Mistral (voix Voxtral) disponible, utilisée par le plugin Voice Engine.
+
 ### 16/11/2026
 
 - **Divers** : icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).
