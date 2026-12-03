@@ -19,6 +19,7 @@ lang: fr_FR
 
 ## Sommaire
 
+- [03/12/2026](#03122026)
 - [01/12/2026](#01122026)
 - [30/11/2026](#30112026)
 - [29/11/2026](#29112026)
@@ -51,6 +52,20 @@ lang: fr_FR
 - [20/03/2026](#20032026)
 - [31/12/2025](#31122025)
 - [21/12/2025](#21122025)
+
+## 03/12/2026
+
+### ✨ Nouveautés
+
+- **Abonnement ChatGPT : outils en client MCP** : un client MCP rattaché à un fournisseur OpenAI connecté par abonnement ChatGPT (à la place d'une clé API) répond maintenant aux questions et utilise les outils de Jeedom (lire une température, chercher un équipement…). Il refusait auparavant toute question.
+- **Abonnement ChatGPT : outils dans l'assistant Jeedom** : avec un abonnement ChatGPT, l'assistant Jeedom utilise lui aussi les outils pendant la conversation, comme avec une clé API.
+- **Déclencheurs Diagnostic : notification seulement quand c'est utile** : l'analyse commence par un verdict, NORMAL, ANORMAL ou URGENT. Un résultat NORMAL n'envoie plus de notification. Un résultat ANORMAL survenu pendant les heures calmes de Vigie (si Vigie est activée) est envoyé à leur fin. Un résultat URGENT (fuite, fumée, intrusion) part tout de suite, à toute heure.
+
+### 🐛 Corrections
+
+- **Déclencheurs Diagnostic en lecture seule** : un déclencheur de type Diagnostic analyse et conseille, mais ne peut plus exécuter d'action (commande, scénario), même si un texte qu'il lit le lui suggère. Les déclencheurs Standard gardent leurs droits.
+- **Suppression de fichier par l'IA** : elle demande maintenant l'option « Autoriser actions destructives » de l'équipement, comme les autres suppressions. Elle passait sans cette option.
+- **Client MCP avec Claude** : une question qui n'a besoin d'aucun outil (« quelle heure est-il ? ») ne déclenche plus d'appel d'outil inutile ; la réponse arrive environ deux fois plus vite.
 
 ## 01/12/2026
 

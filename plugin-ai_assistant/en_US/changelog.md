@@ -19,6 +19,20 @@ lang: en_US
 
 ---
 
+## 03/12/2026
+
+### New features
+
+- **ChatGPT subscription: tools as MCP client**: an MCP client linked to an OpenAI provider connected with a ChatGPT subscription (instead of an API key) now answers questions and uses the Jeedom tools (read a temperature, find a device…). It used to refuse every question.
+- **ChatGPT subscription: tools in the Jeedom assistant**: with a ChatGPT subscription, the Jeedom assistant now uses the tools during the conversation too, as with an API key.
+- **Diagnostic triggers: notification only when useful**: the analysis starts with a verdict, NORMAL, ANORMAL (abnormal) or URGENT. A NORMAL result no longer sends a notification. An abnormal result during Vigie's quiet hours (when Vigie is enabled) is sent when they end. An URGENT result (leak, smoke, intrusion) is sent at once, at any time.
+
+### Fixes
+
+- **Diagnostic triggers are read-only**: a Diagnostic trigger analyses and advises, but can no longer run an action (command, scenario), even if a text it reads suggests it. Standard triggers keep their rights.
+- **File deletion by the AI**: it now requires the equipment's "Allow destructive actions" option, like the other deletions. It used to go through without it.
+- **MCP client with Claude**: a question that needs no tool ("what time is it?") no longer triggers a needless tool call; the answer comes about twice as fast.
+
 ## 01/12/2026
 
 ### New features
