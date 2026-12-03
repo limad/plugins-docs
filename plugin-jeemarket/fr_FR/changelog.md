@@ -11,6 +11,10 @@ pluginId: jeemarket
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 03/12/2026
+
+- Correction : une **panne passagère du Market** (erreur 502/503/504) n'est plus signalée comme un changement de structure de la page : le message indique « Market indisponible » (avertissement), sans sauvegarde de la page d'erreur, et la validation du compte ne conclut plus à tort à un compte non développeur
+
 # 30/11/2026
 
 - Correction : l'**annonce quotidienne** était répétée chaque minute pendant 30 minutes après l'heure choisie (régression du 29/11/2026)
