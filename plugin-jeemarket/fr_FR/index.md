@@ -121,6 +121,3 @@ Les montants sont la part développeur (« Solde dû ») et excluent les **plugi
 
 #### 6 - Santé et liens
 Sur la page du plugin : **Santé** affiche pour chaque équipement les contrôles (activation, identifiants, dernier refresh réussi ou en échec, fraîcheur des données, alertes et commande d'alerte), les soldes et gains en direct et les gains par plugin, avec un bouton d'actualisation. **Liens** regroupe l'espace développeur du Market, la liste de vos plugins, la documentation, le changelog et la Community. **Assistance** ouvre une demande d'aide pré-remplie sur le forum.
-
-#### 7 - Migration depuis « Gain Market »
-Ce plugin remplace l'ancien plugin *Gain Market*. À l'activation de JeeMarket, les équipements, les commandes (et leur historique) et la configuration de l'ancien plugin sont repris automatiquement. L'ancien plugin peut ensuite être supprimé.

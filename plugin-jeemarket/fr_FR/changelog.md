@@ -11,6 +11,10 @@ pluginId: jeemarket
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 30/11/2026
+
+- Correction : l'**annonce quotidienne** était répétée chaque minute pendant 30 minutes après l'heure choisie (régression du 29/11/2026)
+
 # 29/11/2026
 
 - Nouveau **panel Statistiques** (menu Accueil, à activer avec **Afficher le panneau desktop** sur la page du plugin) : pour le mois choisi, chiffres clés (gains et évolution, projection de fin de mois, ventes, moyenne par jour, meilleur jour, plugin n°1, soldes) et graphiques des gains par jour, par jour et par plugin, répartition par plugin et 12 derniers mois
@@ -86,7 +90,6 @@ pluginId: jeemarket
 
 # 24/10/2026
 
-- Renommage du plugin « Gain Market » en **JeeMarket** (reprise automatique des équipements et de la configuration)
 - Nouvelle lecture des soldes, compatible avec la page actuelle du Market
 - Gains du jour, des 7 derniers jours, du mois et de l'année, au total et par plugin
 - Liste des plugins avec dates des versions, installations, achats, téléchargements et note (nouvel onglet)
