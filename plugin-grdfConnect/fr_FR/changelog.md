@@ -10,6 +10,9 @@ pluginId: grdfConnect
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne prbablement la mise à jour de documentation, de bugs mineur ou alors j'ai pas le temps !!!.
 
+# 04/12/2026
+- **Assistant IA** : avec le plugin **MCP Server**, un assistant IA peut consulter votre consommation de gaz (par jour, mois ou année, en kWh et en €) et la comparer à l'année précédente, y compris corrigée de la météo. Lecture seule ; aucun identifiant ni numéro PCE n'est transmis. Voir la section « Assistant IA » de la documentation
+
 # 16/11/2026
 - Icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).
 

@@ -21,6 +21,10 @@ lang: en_US
 
 ## Version in development
 
+### 04/12/2026
+
+- **New features and fixes**: with the **MCP Server** plugin, an AI assistant can read the upcoming alarms, reminders and timers of each Echo and the list of your Alexa routines
+
 ### 02/12/2026
 
 - **New features and fixes**: new "Exclude from the SmartHome cron" option on a SmartHome device page: the device is no longer refreshed automatically but still receives its states in real time, and its Refresh command can still be used (for example from a scenario)

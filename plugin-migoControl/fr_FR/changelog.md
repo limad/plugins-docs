@@ -9,6 +9,10 @@ pluginId: migoControl
 
 ## Version en cours de développement
 
+### 04/12/2026
+
+- **Assistant IA** : avec le plugin **MCP Server**, un assistant IA peut consulter le suivi du chauffage en lecture seule (pièces, temps de chauffe par jour ou par mois, détail d'une journée, statistiques de température), sans appel au cloud Migo ; voir la section « Assistant IA » de la documentation
+
 ### 16/11/2026
 
 - **Divers** : icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).

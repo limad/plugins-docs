@@ -9,6 +9,10 @@ pluginId: alexatodolist
 
 ## Version en cours de développement
 
+### 04/12/2026
+
+- **Assistant IA** : avec le plugin **MCP Server**, un assistant IA peut lire vos listes Alexa et leurs articles, en ajouter, les cocher ou les supprimer (écriture réservée aux tokens administrateur). Aucun identifiant Amazon n'est transmis ; voir la section « Assistant IA » de la documentation
+
 ### 16/11/2026
 
 - **Divers** : icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).

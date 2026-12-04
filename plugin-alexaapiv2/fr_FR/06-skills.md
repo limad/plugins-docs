@@ -168,3 +168,19 @@ Son écran de déploiement injecte aussi l'URL Jeedom et la clé API nécessaire
 Le déploiement automatique est recommandé.
 
 La création manuelle reste documentée ici : [Skill ASK Amazon manuel](04-skill-ask.md).
+
+---
+
+## 10. Assistant IA (plugin MCP Server)
+
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, Alexa Premium lui fournit automatiquement des outils, sans configuration. Un assistant IA connecté à Jeedom peut alors lire l'état de vos Echo ou les faire parler.
+
+Lecture (accessibles à tous les tokens MCP) :
+
+- `ext__alexaapiv2__list_devices` : équipements Alexa actifs ;
+- `ext__alexaapiv2__get_notifications` : alarmes, rappels et minuteurs à venir par appareil (date, libellé, récurrence), filtrables par appareil et par type ; les alarmes désactivées ou passées sur demande ;
+- `ext__alexaapiv2__get_routines` : noms des routines Alexa connues, à utiliser pour lancer une routine.
+
+Action (administrateur seulement, refusées si MCP Server est en lecture seule) : `speak`, `announce`, `text_command`, `run_routine`, `set_reminder`, `set_volume`.
+
+Les alarmes, rappels et minuteurs sont lus sur Amazon en une seule requête, gardée une minute en cache ; si Amazon ne répond pas ou limite les requêtes, l'outil renvoie le dernier état connu de Jeedom (prochaine alarme, prochain rappel, prochain minuteur, liste des alarmes). Aucun numéro de série d'appareil, identifiant Amazon, cookie ni jeton n'est transmis à l'assistant.

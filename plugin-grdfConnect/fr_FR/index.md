@@ -68,6 +68,14 @@ Deux tuiles sont disponibles :
 
 - Le plugin dispose également d'un panneau affichant la tuile et des graphiques.
 
+# Assistant IA (plugin MCP Server)
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, grdfConnect lui fournit automatiquement des outils, sans configuration : un assistant IA connecté à Jeedom peut alors répondre à « ai-je consommé plus de gaz cet hiver que l'an dernier, à météo égale ? » ou « combien m'a coûté le gaz en novembre ? ».
+- `ext__grdfConnect__get_summary` : par compteur, consommation du dernier jour relevé, des 7 derniers jours, du mois et de l'année en cours, comparées aux 7 jours précédents ou à la même période l'an dernier (kWh, coût estimé en €, DJU, chauffage corrigé de la météo) ;
+- `ext__grdfConnect__get_consumption` : consommation par jour, par mois ou par année sur une période choisie (kWh, €, m³ pour les mois et années, DJU, température moyenne), avec les totaux ;
+- `ext__grdfConnect__compare_periods` : comparaison mois par mois avec la même période un an plus tôt (12 derniers mois par défaut), brute et corrigée de la météo comme dans le panneau du plugin.
+
+Ces outils sont en lecture seule et lisent l'historique déjà enregistré dans Jeedom (aucune connexion au site GRDF). Ne sont pas proposés à l'assistant : la synchronisation, la saisie manuelle de valeurs et la configuration. Aucun identifiant, mot de passe, numéro PCE ni adresse n'est transmis ; les données de consommation demandées sont envoyées au service d'IA connecté à MCP Server.
+
 # Recommandations d'usage
 - Il faut laisser les commandes en mode "Lissage historique => aucun"
 - Éviter d'exécuter les commandes refresh et veiller à limiter le nombre de requêtes.

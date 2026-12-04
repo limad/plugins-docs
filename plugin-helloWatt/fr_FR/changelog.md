@@ -10,6 +10,9 @@ pluginId: helloWatt
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne probablement la mise à jour de documentation, de bugs mineurs ou alors j'ai pas le temps !!!.
 
+# 04/12/2026
+- **Assistant IA** : avec le plugin **MCP Server**, un assistant IA peut consulter vos consommations d'électricité et de gaz (par jour, mois ou année, en kWh et en €), les comparer à l'année précédente et donner la couleur Tempo du jour et du lendemain. Lecture seule ; aucun identifiant ni numéro de compteur n'est transmis. Voir la section « Assistant IA » de la documentation
+
 # 16/11/2026
 - Icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).
 

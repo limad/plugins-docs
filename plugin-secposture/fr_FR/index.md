@@ -117,3 +117,12 @@ Le plugin n'écrit que dans son propre dossier (`plugins/secposture/data/`). **A
 - **Exclusions de l'intégrité des fichiers** : un motif par ligne, comparé au chemin depuis la racine Jeedom (ex. `plugins/camera/captures/`).
 
 L'équipement « Posture sécurité » est créé à l'installation. L'audit s'exécute via le cron quotidien de Jeedom.
+
+# Assistant IA (plugin MCP Server)
+
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé, un assistant IA connecté peut lire le dernier audit, en plus des commandes ci-dessus :
+
+- `get_audit` : score, niveau, compteurs (critiques, avertissements, risques acceptés, nouveaux…), risques acceptés (échéance, motif) et constats (contrôle, gravité, recommandation, lien de référence) ; filtre `problems` (défaut) ou `all`, ou un seul contrôle ;
+- `get_score_history` : score, critiques et avertissements des derniers audits, avec minimum, maximum et écart avec l'audit précédent.
+
+Ces deux outils sont en lecture seule : ils sont ouverts à tous les tokens MCP, même « Utilisateur limité ». Ils ne renvoient jamais le détail brut d'un constat (chemins de fichiers, IP, comptes, ports, sortie des commandes), l'explication IA du FIM ni l'auteur d'une acceptation. Ne sont pas exposés : accepter un risque, autoriser un port, accepter les changements de fichiers (décisions à prendre sur la page, en administrateur) et relancer l'audit en dehors de la commande **Lancer l'audit** (un audit complet peut durer plus de 30 secondes).

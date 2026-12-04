@@ -9,6 +9,10 @@ pluginId: crowdsec
 
 ## Version under development
 
+### 04/12/2026
+
+- **AI assistant**: with the **MCP Server** plugin, an AI assistant can read the LAPI state, the active decisions (remaining duration, country of the local decisions) and a summary of the recent detections. Banning / unbanning stay the existing commands; no key or credential is sent (see the "AI assistant" section of the documentation).
+
 ### 16/11/2026
 
 - **Miscellaneous**: lighter plugin icon, so Jeedom's Plugins menu shows up faster (same look).

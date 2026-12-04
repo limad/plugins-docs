@@ -19,6 +19,10 @@ pluginId: MyVaillant
 
 >*Liste non-exhaustive. Les changements mineurs et/ou corrections de bugs ne figurent pas forcément ici.*
 
+### Version 04/12/2026
+
+* **Assistant IA (plugin MCP Server)** : un assistant IA peut consulter les codes défaut, la synthèse par période, le bilan annuel et la tendance du COP, en lecture seule et sans appel au cloud myVAILLANT ; voir la section « Assistant IA » de la configuration.
+
 ### Version 16/11/2026
 
 * **Divers** : icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).

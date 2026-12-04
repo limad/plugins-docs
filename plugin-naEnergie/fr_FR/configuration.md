@@ -36,3 +36,14 @@ Les commandes disponibles pour votre équipement sont accessibles depuis l'ongle
 Ce paramètre est disponible dans la page de l'équipement "Type de la tuile" :
 - Default : le plugin utilise la tuile personnalisée (conseillé).
 - Core : la tuile est gérée par le core Jeedom.
+
+## Assistant IA (plugin MCP Server)
+
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, Netatmo-Energie lui fournit automatiquement quatre outils en lecture seule, sans configuration :
+
+- `ext__naEnergie__get_rooms` : synthèse des pièces et de la maison (température, consigne, mode, profil suivant, chauffe en cours et temps de chauffe du jour, de la veille et du mois, batterie, signal, fenêtre ouverte, chaudière, température extérieure) ;
+- `ext__naEnergie__get_heating_time` : temps de chauffe en heures par jour (92 jours au plus) ou par mois, par pièce et pour la chaudière ;
+- `ext__naEnergie__get_day_detail` : une journée heure par heure (plages de chauffe, minutes de chauffe, températures et consignes moyennes) ;
+- `ext__naEnergie__get_temperature_stats` : statistiques déjà stockées par le panel (températures, consigne moyenne, durée et taux de chauffe), par jour ou par mois.
+
+Les outils ne lisent que les données de Jeedom : aucun appel à Netatmo, donc aucun effet sur le quota d'appels. Ne sont pas exposés : le pilotage (passer par les commandes), la météo (déjà lisible par les commandes), les jetons, identifiants de compte et ids de maison ou de modules.

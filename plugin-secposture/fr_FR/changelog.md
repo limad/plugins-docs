@@ -11,6 +11,10 @@ pluginId: secposture
 
 ## Version en cours de développement
 
+### 04/12/2026
+
+- **Assistant IA** : avec le plugin MCP Server, un assistant IA peut lire le dernier audit (score, constats, gravité, recommandations, risques acceptés) et l'historique du score, en lecture seule et sans détail sensible.
+
 ### 16/11/2026
 
 - **Divers** : icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).

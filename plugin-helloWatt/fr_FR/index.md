@@ -110,6 +110,14 @@ Le plugin dispose d'un panneau dédié accessible via **Accueil > helloWatt**. I
 - Des graphiques de consommation (journalier, mensuel)
 - Des graphiques de comparaison entre périodes
 
+# Assistant IA (plugin MCP Server)
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, helloWatt lui fournit automatiquement des outils, sans configuration : un assistant IA connecté à Jeedom peut alors répondre à « quelle est la couleur Tempo demain ? » ou « ma consommation électrique a-t-elle augmenté par rapport à l'an dernier ? ».
+- `ext__helloWatt__get_summary` : par compteur (électricité, gaz), consommation du dernier jour relevé, des 7 derniers jours, du mois et de l'année en cours, comparées aux 7 jours précédents ou à la même période l'an dernier (kWh, €), et couleur Tempo / jour Zen Flex d'aujourd'hui et de demain si le contrat en dispose ;
+- `ext__helloWatt__get_consumption` : consommation d'un compteur par jour, par mois ou par année sur une période choisie (kWh, €, température moyenne, production solaire si injection), avec les totaux ;
+- `ext__helloWatt__compare_periods` : comparaison mois par mois avec la même période un an plus tôt (12 derniers mois par défaut), en kWh et en €.
+
+Ces outils sont en lecture seule et lisent l'historique déjà enregistré dans Jeedom (aucune connexion à Hello Watt). Ne sont pas proposés à l'assistant : la synchronisation, la saisie manuelle de valeurs et la configuration. Aucun identifiant, mot de passe, numéro de compteur (PDL / PCE) ni adresse n'est transmis ; les données de consommation demandées sont envoyées au service d'IA connecté à MCP Server.
+
 # Recommandations d'usage
 
 - **Lissage historique** : laissez les commandes en mode *Aucun* (configuré automatiquement par le plugin)

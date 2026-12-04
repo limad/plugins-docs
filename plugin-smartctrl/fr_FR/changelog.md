@@ -9,6 +9,10 @@ pluginId: smartctrl
 
 ## Version en cours de développement
 
+### 04/12/2026
+
+- **Nouveautés et corrections** : avec le plugin **MCP Server**, un assistant IA peut consulter la santé de vos disques et le détail SMART d'un disque (dernier relevé, seuils, tendance), sans relancer de mesure ni transmettre d'adresse, d'identifiant ou de clé ; voir la section « Assistant IA » de la documentation.
+
 ### 16/11/2026
 
 - **Divers** : icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).

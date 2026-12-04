@@ -13,6 +13,7 @@ pluginId: jeemarket
 
 # 04/12/2026
 
+- **Assistant IA** : avec le plugin **MCP Server**, un assistant IA peut consulter vos soldes, gains (par période, par jour ou par mois, par plugin), plugins et versements, l'état des services Jeedom, et relancer une actualisation. Aucun identifiant n'est transmis ; voir la section « Assistant IA » de la documentation
 - **Identifiants protégés** : l'email, le mot de passe du Market et le jeton GitHub sont chiffrés avec une clé propre à la box, absente des sauvegardes Jeedom. Une sauvegarde ne permet plus de les lire, et ils ne sont plus réaffichés dans la page de configuration (laisser le champ vide pour conserver la valeur enregistrée). Après une restauration sur une autre box, un message demande de les ressaisir. Nouvelle section « Données et confidentialité » dans la documentation (serveurs contactés, limites)
 - Configuration : boutons **Enregistrer et tester le compte**, **Enregistrer le jeton** et **Effacer** (le jeton)
 - JeeMarket n'est plus proposé pour les installations **Docker**

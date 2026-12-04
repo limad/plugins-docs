@@ -113,6 +113,16 @@ Scenario example: `Ban an IP` action with the address to block in the message fi
 
 The plugin does not restart CrowdSec: run `sudo systemctl restart crowdsec` on the relevant machine.
 
+# AI assistant (MCP Server plugin)
+
+If the **MCP Server** plugin (`mcp_jeedom`) is installed and enabled, CrowdSec automatically provides it with read-only tools, with no configuration: an AI assistant connected to Jeedom can answer "is this IP blocked?" or "which attacks were detected last night?".
+
+- `ext__crowdsec__get_status`: state of each LAPI (reachable, last error, consecutive failures, machine account present, counters), with an optional live test;
+- `ext__crowdsec__get_decisions`: active decisions read from the LAPI (IP or range, type, origin, scenario, remaining duration; country and AS for the local decisions when the machine account is set), local, community or all, filterable by IP / range, scenario and country;
+- `ext__crowdsec__get_alerts`: summary of the recent local detections (per scenario, per country, latest alerts), excluding blocklist updates and manual bans. Requires the machine account.
+
+Banning and unbanning go through the *Ban an IP* / *Unban an IP* commands, which MCP Server can already run (administrator tokens only, with the same refusal of the loopback and of the box's addresses): there is no duplicate tool. The bouncer key, the machine account, its password, the session token and the LAPI URL are never sent.
+
 # FAQ / troubleshooting
 
 **"Bouncer key rejected by the LAPI (HTTP 403)"**
