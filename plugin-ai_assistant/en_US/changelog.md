@@ -19,6 +19,20 @@ lang: en_US
 
 ---
 
+## 04/12/2026
+
+### New features
+
+- **Vigie — goals**: give Vigie a long-running follow-up ("watch the water heater while I'm on holiday"). On each wake, every N hours or after a Vigie alert from the chosen sources, the selected MCP client checks the house read-only, keeps a notebook and only writes to you when there is something new. The follow-up stops by itself at its end date or when the goal is reached. A daily wake cap is shared between goals. Settings: plugin configuration, Vigie tab, "Objectifs" (Goals).
+- **Goals — action proposals** (option): a goal can propose a useful action (command or scenario) with a button in the alert. Nothing runs without your click, and a sensitive target (alarm, lock, gate…) is never proposed.
+- **Goals from the chat**: ask for example "watch the water heater for 7 days" to the Jeedom assistant or to an MCP client. A confirmation card is shown; the goal is created only after your click. Administrators only.
+- **Goals — question and answer**: a goal can ask you a question. Answer directly in the alert (Jeedom bar or mobile app); the answer is taken into account at the next wake. "Continue in the chat" opens the conversation on that goal, with its notebook.
+- **Goals — watched commands**: up to 3 info commands per goal, each with a condition (`> 30`, `== 1`, `contains open`…) and a minimum duration. The goal wakes up when the condition becomes true and holds for that duration, at most once an hour.
+
+### Cost optimization
+
+- **Goals — cheaper wakes**: the agent keeps the useful commands in its notebook to read them directly at the next wake, and thinks less at length with recent Claude models. A wake costs about a quarter less and answers twice as fast, with the same quality of checks.
+
 ## 03/12/2026
 
 ### New features

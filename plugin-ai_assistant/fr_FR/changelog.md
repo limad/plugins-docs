@@ -19,6 +19,7 @@ lang: fr_FR
 
 ## Sommaire
 
+- [04/12/2026](#04122026)
 - [03/12/2026](#03122026)
 - [01/12/2026](#01122026)
 - [30/11/2026](#30112026)
@@ -52,6 +53,20 @@ lang: fr_FR
 - [20/03/2026](#20032026)
 - [31/12/2025](#31122025)
 - [21/12/2025](#21122025)
+
+## 04/12/2026
+
+### ✨ Nouveautés
+
+- **Vigie — objectifs** : confiez à Vigie un suivi dans la durée (« surveille le chauffe-eau pendant mes vacances »). À chaque réveil, toutes les N heures ou après une alerte Vigie des sources choisies, le client MCP désigné vérifie la maison en lecture seule, tient un carnet et ne vous écrit que s'il a du nouveau. Le suivi s'arrête seul à l'échéance ou quand l'objectif est atteint. Un plafond de réveils par jour est partagé entre les objectifs. Réglages : configuration du plugin, onglet Vigie, « Objectifs ».
+- **Objectifs — propositions d'action** (option) : un objectif peut proposer une action utile (commande ou scénario) avec un bouton dans l'alerte. Rien n'est exécuté sans votre clic, et une cible sensible (alarme, serrure, portail…) n'est jamais proposée.
+- **Objectifs depuis le chat** : demandez par exemple « surveille le chauffe-eau pendant 7 jours » à l'assistant Jeedom ou à un client MCP. Une carte de confirmation s'affiche ; l'objectif n'est créé qu'après votre clic. Réservé aux administrateurs.
+- **Objectifs — question et réponse** : un objectif peut vous poser une question. Répondez directement dans l'alerte (barre de Jeedom ou application mobile) ; la réponse est prise en compte au réveil suivant. « Continuer dans le chat » ouvre la conversation sur cet objectif, avec son carnet.
+- **Objectifs — commandes surveillées** : jusqu'à 3 commandes info par objectif, chacune avec une condition (`> 30`, `== 1`, `contains ouvert`…) et une durée minimale. L'objectif se réveille quand la condition devient vraie et tient la durée, au plus une fois par heure.
+
+### ⚡ Optimisation des coûts
+
+- **Objectifs — réveils plus économes** : l'agent note dans son carnet les commandes utiles pour les relire directement au réveil suivant, et réfléchit moins longuement avec les modèles Claude récents. Un réveil coûte environ un quart de moins et répond deux fois plus vite, avec la même qualité de vérification.
 
 ## 03/12/2026
 
