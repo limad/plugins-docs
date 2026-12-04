@@ -19,6 +19,13 @@ pluginId: jeemarket
 - Un plugin sans dépôt GitHub dans sa fiche affiche « Aucun dépôt GitHub renseigné dans la fiche Market » (et « Dépôt GitHub invalide » seulement s'il est mal saisi)
 - Correction d'affichage : les colonnes chiffrées des modales Santé, Gains et Market sont de nouveau alignées sous leur en-tête
 - Correction d'affichage : les montants de « Répartition par plugin » du panel Statistiques sont lisibles en thème sombre
+- **Sécurité** : la page de configuration du plugin est réservée aux administrateurs ; les messages d'erreur (GitHub, Market) sont affichés comme du texte ; la page Market sauvegardée en cas d'échec de lecture ne contient plus les scripts ni le jeton de session, est créée lisible par Jeedom seul et est effacée au premier rafraîchissement réussi ; les actions qui modifient quelque chose sont bloquées en mode démo
+- **Fiabilité** : deux rafraîchissements ne peuvent plus tourner en même temps (cron horaire, annonce quotidienne, bouton « Actualiser ») : fini les alertes en double. Si le Market est indisponible à l'heure de l'annonce quotidienne, elle est retentée toutes les 5 minutes pendant la demi-heure qui suit au lieu d'être perdue
+- Les montants du Market sont lus quel que soit leur format (virgule, espaces de milliers, symbole €) et le tableau « Mes ventes » est reconnu même si le Market y ajoute des attributs HTML
+- Un compte sans aucune vente (plugins gratuits) ou sans plugin publié n'est plus signalé en erreur chaque heure : gains à zéro et statistiques affichées
+- Les alertes de paiement et d'évolution du solde utilisent de vrais émojis (⛏️, ✔️) au lieu d'entités HTML que Telegram, SMS ou les annonces vocales affichaient telles quelles
+- Le détail des plugins (versions, différence stable/bêta) est relu toutes les 6 heures au lieu de toutes les heures (le Market ne relit GitHub qu'une fois par jour) ; le bouton « Actualiser » le relit immédiatement
+- Corrections d'interface : la recherche de la modale Market accepte les espaces ; « Tout tester » n'apparaît plus sans liste de plugins ; les flèches de mois du panel ne provoquent plus d'erreur avant le premier rafraîchissement ; une CI en échec ne masque plus les compteurs d'un dépôt de documentation ; la modale Santé ne coupe plus la mise à jour en direct de la page ; plus de « il y a NaN j » dans « Mes boxs » ; message d'erreur au lieu d'un chargement sans fin quand une modale ou le panneau mobile ne peut pas lire les données
 
 # 03/12/2026
 

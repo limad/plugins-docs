@@ -40,7 +40,7 @@ Choisir la **commande** (type message) qui enverra ces alertes ; vide = aucune a
 
 Les commandes utilisent les widgets **iso** (installés avec le plugin). Le bouton **Défaut config** de l'équipement recrée les commandes de base manquantes et réapplique ces widgets, sans écraser un autre widget choisi. Le **mode édition** (icône crayon) du tableau des commandes permet d'ajuster nom, unité, min/max, visibilité et historisation.
 
-Les gains sont historisés. Le rafraîchissement automatique a lieu toutes les heures (ainsi que le détail des plugins) ; le bouton « Actualiser » force une mise à jour immédiate.
+Les gains sont historisés. Le rafraîchissement automatique a lieu toutes les heures (le détail des plugins, toutes les 6 heures) ; le bouton « Actualiser » force une mise à jour immédiate.
 
 Le bouton **Historique** de la barre de l'équipement reconstitue l'**historique mensuel des gains** à partir de **toutes les ventes du Market** : un point par mois pour le gain du mois, le gain de l'année (remis à zéro chaque janvier), le cumul total (commande **Gains cumulés**) et, pour les plugins dont la commande par plugin existe déjà (vendus dans l'année), le gain du mois et de l'année. Les points déjà présents sur la période sont remplacés (ré-exécutable sans doublon). La purge d'historique est désactivée sur ces commandes pour que les points anciens ne soient pas effacés par le nettoyage de Jeedom.
 
