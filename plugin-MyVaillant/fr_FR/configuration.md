@@ -39,3 +39,14 @@ Les commandes disponibles sont accessibles depuis l'onglet **Commandes** de l'é
 ## Alerte COP (scénario)
 
 Le plugin calcule un **COP glissant** chaque heure (commande "COP live (chauffage + ECS)" sur l'équipement Home) — utile pour détecter un entartrage, un filtre encrassé ou du givre mal résorbé. Pour être notifié en cas de COP anormalement bas, importez le modèle de scénario fourni (menu **Scénarios**, bloc d'action "Code", coller le contenu de `core/config/scenario_cop_optimisation.php`) et adaptez-le à votre commande de notification.
+
+## Assistant IA (plugin MCP Server)
+
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, MyVaillant lui fournit automatiquement quatre outils en lecture seule, sans configuration :
+
+- `ext__MyVaillant__get_diagnostic_codes` : erreur en cours et derniers codes signalés par appareil (code, libellé), nombre de passages en erreur sur la période ;
+- `ext__MyVaillant__get_period_summary` : énergie par usage sur une période (électricité, gaz, chaleur produite, énergie environnementale), COP pour une pompe à chaleur, coût estimé ;
+- `ext__MyVaillant__get_yearly_report` : bilan d'une année (totaux, COP, coût, comparaison avec l'année précédente, détail mensuel) ;
+- `ext__MyVaillant__get_cop_trend` : COP mois par mois (chauffage, eau chaude, froid), comparé à l'année précédente, et par tranche de température extérieure.
+
+Les calculs reposent sur l'historique enregistré dans Jeedom : aucun appel au cloud myVAILLANT. Ne sont pas exposés : le pilotage (passer par les commandes), le rapport CSV du cloud, la synchronisation de l'historique et tout identifiant (compte, système, numéro de série complet).

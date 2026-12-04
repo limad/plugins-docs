@@ -122,8 +122,19 @@ Les montants sont la part développeur (« Solde dû ») et excluent les **plugi
 #### 5 septies - Données et confidentialité
 - **Identifiants** (email et mot de passe du Market, jeton GitHub) : chiffrés avec une **clé propre à cette box**, créée dans `/var/lib/jeemarket/` (lisible par Jeedom seul) et **absente des sauvegardes Jeedom**, puis chiffrés une seconde fois par Jeedom. Une sauvegarde volée ou envoyée au support ne permet donc pas de les lire. Ils ne sont jamais réaffichés dans la page de configuration ni écrits dans les logs.
 - **Après une restauration sur une autre box** (ou une réinstallation du système), les identifiants ne peuvent plus être lus : le plugin s'arrête d'interroger le Market, un message s'affiche dans le centre de messages et la modale Santé l'indique. Ressaisissez-les dans la configuration du plugin. Une restauration sur la même box ne demande rien.
-- **Serveurs contactés** par le plugin, et seulement eux : `market.jeedom.com` (votre compte développeur), `status.jeedom.com` et le tableau de bord Jeedom qu'il affiche (un sous-domaine de `jeedom.com`, statut public des services), `api.github.com` (fonctions GitHub, si activées) et `raw.githubusercontent.com` (pack de widgets, à l'installation et aux mises à jour). Aucune donnée n'est envoyée ailleurs, ni à l'auteur du plugin.
+- **Serveurs contactés** par le plugin, et seulement eux : `market.jeedom.com` (votre compte développeur), `status.jeedom.com` et le tableau de bord Jeedom qu'il affiche (un sous-domaine de `jeedom.com`, statut public des services), `api.github.com` (fonctions GitHub, si activées) et `raw.githubusercontent.com` (pack de widgets, à l'installation et aux mises à jour). Aucune donnée n'est envoyée ailleurs, ni à l'auteur du plugin. Si vous utilisez le plugin **MCP Server**, les données que l'assistant IA demande (gains, plugins, versements) sont transmises au service d'IA que vous y avez connecté.
 - **Limites** : la protection ne vaut pas contre un programme malveillant installé sur la box elle-même, ni pour une copie complète du disque ou de la carte SD. Les données affichées (gains, versements, liste de vos boxs) restent dans la sauvegarde Jeedom.
+
+#### 5 octies - Assistant IA (plugin MCP Server)
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, JeeMarket lui fournit automatiquement des outils, sans configuration : un assistant IA connecté à Jeedom peut alors répondre à « combien ai-je gagné ce mois-ci ? », « quel plugin rapporte le plus cette année ? » ou « quand a eu lieu le dernier versement ? ».
+- `ext__jeemarket__get_summary` : soldes en cours et versé, gains du jour, des 7 derniers jours, du mois, de l'année et au total, dernier versement, résultat du dernier rafraîchissement ;
+- `ext__jeemarket__get_plugins` : vos plugins (gains, prix, installations, acheteurs, note, dates des versions bêta et stable, écart bêta / stable), tous ou un seul ;
+- `ext__jeemarket__get_gains_history` : gains et ventes par jour ou par mois sur 12 mois au plus, au total ou pour un plugin ;
+- `ext__jeemarket__get_payouts` : versements reçus (date, mode, montant) ;
+- `ext__jeemarket__get_service_status` : état public des services Jeedom ;
+- `ext__jeemarket__refresh` : relit le Market tout de suite (refusé si MCP Server est en lecture seule).
+
+Les outils de lecture utilisent les données déjà en cache (aucune requête au Market). Aucun identifiant ni jeton n'est transmis, et les actions GitHub (promotions, Forcer MAJ) ne sont pas proposées à l'assistant.
 
 #### 6 - Santé et liens
 Sur la page du plugin : **Santé** affiche pour chaque équipement les contrôles (activation, identifiants, dernier refresh réussi, réussi avec avertissement (liste des plugins incomplète, tableau des ventes illisible) ou en échec, fraîcheur des données, alertes et commande d'alerte), les soldes et gains en direct et les gains par plugin, avec un bouton d'actualisation. **Liens** regroupe l'espace développeur du Market, la liste de vos plugins, la documentation, le changelog et la Community. **Assistance** ouvre une demande d'aide pré-remplie sur le forum.

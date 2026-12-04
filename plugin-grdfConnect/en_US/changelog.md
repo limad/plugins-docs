@@ -4,6 +4,9 @@
 >
 >As a reminder if there is no information on the update, it means that it only concerns the updating of documentation, small bugs or no time !!!.
 
+# 04/12/2026
+- **AI assistant**: with the **MCP Server** plugin, an AI assistant can read your gas consumption (per day, month or year, in kWh and €) and compare it with the previous year, including weather-corrected. Read-only; no login or PCE number is sent. See the "AI assistant" section of the documentation
+
 # 16/11/2026
 - Lighter plugin icon, so Jeedom's Plugins menu shows up faster (same look).
 

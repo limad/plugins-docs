@@ -11,6 +11,10 @@ pluginId: secposture
 
 ## Version under development
 
+### 04/12/2026
+
+- **AI assistant**: with the MCP Server plugin, an AI assistant can read the latest audit (score, findings, severity, recommendations, accepted risks) and the score history, read-only. See the "AI assistant" section of the documentation.
+
 ### 16/11/2026
 
 - **Miscellaneous**: lighter plugin icon, so Jeedom's Plugins menu shows up faster (same look).

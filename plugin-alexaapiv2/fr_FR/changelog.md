@@ -17,6 +17,10 @@ Changelog Alexa-Premium
 
 ## Version en cours de développement
 
+### 04/12/2026
+
+*   **Nouveautés et corrections** : avec le plugin **MCP Server**, un assistant IA peut consulter les alarmes, rappels et minuteurs à venir de chaque Echo et la liste de vos routines Alexa ; voir la section « Assistant IA » de la documentation des skills
+
 ### 02/12/2026
 
 *   **Nouveautés et corrections** : nouvelle option « Exclure du cron SmartHome » dans la fiche d'un équipement SmartHome : l'équipement n'est plus actualisé automatiquement mais reçoit toujours ses états en temps réel, et sa commande Rafraîchir reste utilisable (par exemple depuis un scénario)

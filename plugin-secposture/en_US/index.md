@@ -118,6 +118,16 @@ The plugin only writes to its own folder (`plugins/secposture/data/`). **No data
 
 The "Security posture" device is created at installation. The audit runs through Jeedom's daily cron.
 
+# AI assistant (MCP Server plugin)
+
+If the **MCP Server** plugin (`mcp_jeedom`) is installed, a connected AI assistant can read the latest audit, in addition to the commands above:
+
+- `get_audit`: score, level, counters (critical, warnings, accepted risks, new…), accepted risks (expiry, reason) and findings (check, severity, recommendation, reference link); `problems` (default) or `all` filter, or a single check;
+- `get_score_history`: score, critical findings and warnings of the latest audits, with minimum, maximum and change since the previous audit.
+
+Both tools are read-only: they are open to every MCP token, even "Limited user". They never return the raw detail of a finding (file paths, IPs, accounts, ports, command output), the AI explanation of the file integrity check, nor who accepted a risk. Not exposed: accepting a risk, allowing a port, accepting file changes (decisions to take on the plugin page, as an administrator) and running the audit outside the **Run audit** command (a full audit can take more than 30 seconds).
+
+
 ---
 
 *secposture — Documentation | Open-source plugin for Jeedom*

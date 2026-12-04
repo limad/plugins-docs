@@ -250,6 +250,15 @@ Journaux (**Analyse > Logs**) :
 
 Les jetons et clés sont masqués avant l'écriture dans les journaux.
 
+## Assistant IA (plugin MCP Server)
+
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, ai_proxy lui fournit automatiquement deux outils en lecture seule, sans configuration : un assistant IA connecté à Jeedom peut alors répondre à « combien me reste-t-il de quota sur mon abonnement Claude ? », « quel compte est en pause ou en erreur ? » ou « quel usage aujourd'hui / sur 30 jours ? ».
+
+- `ext__ai_proxy__get_accounts` : état du démon et, pour chaque compte : fournisseur, plan, disponibilité, pause en cours, échecs consécutifs, dernière erreur, dernier succès, et ses quotas (fenêtre, pourcentage utilisé et restant, date de remise à zéro, date du relevé) avec la capacité restante estimée en $ API (exacte ou minimale) quand elle a été mesurée. Filtre possible sur un fournisseur. Comptes à problème en tête.
+- `ext__ai_proxy__get_usage` : usage sur une période (aujourd'hui, 7 ou 30 derniers jours) lu dans `stats.jsonl` : requêtes, succès, échecs par cause, tokens (entrée, sortie, cache lu et écrit, réflexion), répartis par fournisseur, par modèle et par compte.
+
+Les quotas viennent des derniers relevés enregistrés par le plugin (fenêtre **Comptes**, relevés de capacité toutes les 30 minutes pour les comptes utilisés) : l'assistant ne déclenche **aucune requête aux fournisseurs d'IA** et ne modifie rien (ni connexion, ni suppression de compte, ni démarrage du démon). Pour des quotas plus frais, ouvrez la fenêtre **Comptes** et cliquez sur **Rafraîchir**. **Aucune clé n'est transmise** : ni la clé API du proxy, ni jeton ou refresh token, ni empreinte de clé, adresse IP ou User-Agent des clients. Les emails de compte sont masqués (`l***@gmail.com#a1b2` : le suffixe distingue deux comptes du même domaine). Les données renvoyées sont transmises au service d'IA que vous avez connecté à MCP Server.
+
 # FAQ / Dépannage
 
 **Le démon ne démarre pas.**

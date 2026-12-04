@@ -75,10 +75,20 @@ Chaque modification est envoyée à Amazon, puis la liste est relue.
 
 Exemple de scénario : action `#[Cuisine][SHOPPING_LIST][AddItem]#` avec le titre `lait`.
 
+# Assistant IA (plugin MCP Server)
+
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, Alexa - Todo List lui fournit automatiquement des outils, sans configuration : un assistant IA connecté à Jeedom peut lire vos listes et les modifier (« ajoute du lait à la liste de courses », « qu'y a-t-il sur ma liste de tâches ? »).
+
+- `ext__alexatodolist__get_lists` : les listes (nom, type, active, nombre d'articles à faire et faits, date de la dernière synchronisation) ;
+- `ext__alexatodolist__get_items` : les articles d'une liste (à faire, faits ou tous), les articles à faire en premier ;
+- `ext__alexatodolist__add_item`, `ext__alexatodolist__set_item_done`, `ext__alexatodolist__delete_item` : ajouter un article, le cocher ou le décocher, le supprimer. Ces trois outils sont réservés aux tokens administrateur et refusés si MCP Server est en lecture seule.
+
+La lecture reflète la dernière synchronisation (toutes les 15 minutes), sans requête à Amazon. Ne sont pas exposés : l'identifiant du compte Amazon, la configuration, la création, le renommage et l'archivage des listes.
+
 # FAQ / dépannage
 
 **Un élément ajouté dans l'application Alexa n'apparaît pas dans Jeedom.**
-Le plugin ne relit pas les listes automatiquement. Cliquer sur **Scan** (toutes les listes) ou exécuter la commande **Refresh** de la liste (par exemple depuis un scénario programmé).
+Le plugin relit les listes toutes les 15 minutes. Pour une relecture immédiate, cliquer sur **Scan** (toutes les listes) ou exécuter la commande **Refresh** de la liste.
 
 **Une liste a disparu de la page.**
 Les listes archivées ne sont pas affichées sous **Mes listes** et leur équipement est désactivé.

@@ -47,6 +47,14 @@ The plugin will then check the correct connection to the site *GRDF* and retriev
 
 Four widget's tmplates are available. The ones with comparison inform you how your previous month consumption compares with similar profiles.
 
+# AI assistant (MCP Server plugin)
+If the **MCP Server** plugin (`mcp_jeedom`) is installed and enabled, grdfConnect automatically provides it with tools, with no setup: an AI assistant connected to Jeedom can then answer "did I use more gas this winter than last year, for the same weather?" or "how much did gas cost me in November?".
+- `ext__grdfConnect__get_summary`: per meter, consumption of the last read day, the last 7 days, the current month and year, compared with the previous 7 days or the same period last year (kWh, estimated cost in €, heating degree days, weather-corrected heating);
+- `ext__grdfConnect__get_consumption`: consumption per day, month or year over a chosen period (kWh, €, m³ for months and years, degree days, average temperature), with totals;
+- `ext__grdfConnect__compare_periods`: month-by-month comparison with the same period one year earlier (last 12 months by default), raw and weather-corrected as in the plugin's panel.
+
+These tools are read-only and use the history already stored in Jeedom (no connection to the GRDF website). Not offered to the assistant: synchronisation, manual values and configuration. No login, password, PCE number or address is sent; the requested consumption data goes to the AI service connected to MCP Server.
+
 # Potential issues
 
 From time to time, a captccha might be required to connect to the website.

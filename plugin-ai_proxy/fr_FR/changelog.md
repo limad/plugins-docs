@@ -9,6 +9,10 @@ pluginId: ai_proxy
 
 ## Version en cours de développement
 
+### 04/12/2026
+
+- **Assistant IA** : avec le plugin **MCP Server**, un assistant IA peut consulter l'état des comptes (disponibilité, pause, erreurs), leurs quotas restants et la capacité estimée, ainsi que l'usage par période (requêtes, échecs, tokens par fournisseur, modèle et compte), en lecture seule et sans requête aux fournisseurs. Aucune clé ni aucun jeton n'est transmis ; voir la section « Assistant IA » de la documentation
+
 ### 03/12/2026
 
 - **Nouveautés et corrections** : combinaisons de modèles (un nom qui essaie plusieurs modèles dans l'ordre jusqu'à ce que l'un réponde), réglables dans la fenêtre des modèles ; quand un compte est refusé par son fournisseur, il est mis en pause et la requête passe aussitôt sur un autre compte ; l'historique des statistiques des comptes Gemini, Copilot et Mistral n'est plus perdu au redémarrage ; un appel d'outil imposé par son nom fonctionne avec les modèles ChatGPT/Codex ; les consignes « developer » de l'API Responses sont prises en compte ; une image passée en simple adresse est acceptée.

@@ -165,6 +165,17 @@ Dans **Set-Mode et ou Fin de mode**, le champ de fin accepte une durée en minut
 
 Les commandes du thermostat ont un type générique Jeedom : elles sont reconnues par l'application mobile et les ponts vers les assistants vocaux.
 
+# Assistant IA (plugin MCP Server)
+
+Depuis le 04/12/2026, avec le plugin MCP Server (`mcp_jeedom`) actif, un assistant IA peut consulter le suivi du chauffage, en lecture seule. Quatre outils, lus uniquement dans Jeedom (aucun appel Migo) :
+
+- `get_rooms` : synthèse des pièces et de la maison (température, consigne, mode, profil suivant, chauffe en cours et temps de chauffe du jour, de la veille et du mois, batterie, signal, chaudière, température extérieure) et alertes connues du plugin (module hors ligne, batterie faible, fenêtre ouverte, relevé ancien) ;
+- `get_heating_time` : temps de chauffe en heures par jour (92 jours au plus) ou par mois, par pièce et pour la chaudière, depuis l'historique de la commande « actif » ;
+- `get_day_detail` : une journée heure par heure (plages de chauffe, minutes de chauffe, températures et consignes moyennes) ;
+- `get_temperature_stats` : statistiques Migo relues chaque nuit (températures min/max/moyenne et consigne moyenne), par jour ou par mois.
+
+Les pièces sont désignées par leur nom ou leur id Jeedom. Ne sont pas exposés : le pilotage (consignes, modes, plannings : passer par les commandes), les jetons, identifiants de compte, ids de maison ou de modules et l'adresse.
+
 # FAQ et dépannage
 
 **La synchronisation échoue.**

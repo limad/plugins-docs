@@ -22,6 +22,16 @@ pluginId: naEnergie
 >*Liste non exhaustive. Les changements mineurs et/ou corrections de bugs ne figurent pas forcément ici.*
 >
 
+### Version 04/12/2026
+
+* **Assistant IA (plugin MCP Server)** : avec le plugin MCP Server (`mcp_jeedom`) actif, un assistant IA peut consulter le suivi du chauffage, en lecture seule. Quatre outils, lus uniquement dans Jeedom (aucun appel Netatmo, donc aucun effet sur le quota d'API) :
+  - `get_rooms` : synthèse des pièces et de la maison (température, consigne, mode, profil suivant, chauffe en cours et temps de chauffe du jour, de la veille et du mois, batterie, signal, fenêtre ouverte, chaudière, température extérieure) et alertes connues du plugin (module hors ligne, batterie faible, fenêtre ouverte, relevé ancien) ;
+  - `get_heating_time` : temps de chauffe en heures par jour (92 jours au plus) ou par mois, par pièce et pour la chaudière, depuis l'historique de la commande « actif » ;
+  - `get_day_detail` : une journée heure par heure (plages de chauffe, minutes de chauffe, températures et consignes moyennes) ;
+  - `get_temperature_stats` : statistiques Netatmo déjà stockées par le panel (températures min/max/moyenne, consigne moyenne, durée et taux de chauffe), par jour ou par mois.
+
+  Les pièces sont désignées par leur nom ou leur id Jeedom. Ne sont pas exposés : le pilotage (consignes, modes, plannings : passer par les commandes), la météo (déjà lisible par les commandes), les jetons, identifiants de compte, ids de maison ou de modules et l'adresse.
+
 ### Version 16/11/2026
 
 * Icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).

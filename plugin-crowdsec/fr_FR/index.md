@@ -113,6 +113,16 @@ Exemple de scénario : action `Bannir une IP` avec, dans le champ message, l'adr
 
 Le plugin ne redémarre pas CrowdSec : lancer `sudo systemctl restart crowdsec` sur la machine concernée.
 
+# Assistant IA (plugin MCP Server)
+
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, CrowdSec lui fournit automatiquement des outils de lecture, sans configuration : un assistant IA connecté à Jeedom peut répondre à « cette IP est-elle bloquée ? » ou « quelles attaques ont été détectées cette nuit ? ».
+
+- `ext__crowdsec__get_status` : état de chaque LAPI (joignable, dernière erreur, échecs consécutifs, compte machine présent, compteurs), avec un test en direct en option ;
+- `ext__crowdsec__get_decisions` : décisions actives lues sur la LAPI (IP ou plage, type, origine, scénario, durée restante ; pays et AS pour les décisions locales si le compte machine est configuré), locales, communautaires ou toutes, filtrables par IP / plage, scénario et pays ;
+- `ext__crowdsec__get_alerts` : résumé des détections locales récentes (par scénario, par pays, dernières alertes), hors mises à jour des blocklists et bannissements manuels. Nécessite le compte machine.
+
+Bannir et débannir passent par les commandes *Bannir une IP* / *Débannir une IP*, que MCP Server sait déjà exécuter (réservé aux tokens administrateur, avec le même refus du loopback et des adresses de la box) : il n'y a pas d'outil en double. La clé bouncer, le compte machine, son mot de passe, le jeton de session et l'URL de la LAPI ne sont jamais transmis.
+
 # FAQ / dépannage
 
 **« Clé bouncer refusée par la LAPI (HTTP 403) »**

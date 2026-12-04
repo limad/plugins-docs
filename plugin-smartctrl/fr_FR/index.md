@@ -194,6 +194,15 @@ Boutons du haut de la page du plugin :
 
 Barre de la fiche équipement : **Informations brutes**, **Mode édition des commandes**, **Défaut config** (nouveau scan et relecture des commandes), **Dupliquer**, **Sauvegarder**, **Supprimer**. Supprimer une cible supprime aussi ses disques et VM.
 
+# Assistant IA (plugin MCP Server)
+
+Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, SMART Control lui fournit automatiquement deux outils de lecture, sans configuration. Un assistant IA connecté à Jeedom peut alors répondre à « mes disques vont bien ? » ou « combien de secteurs réalloués sur le SSD du Proxmox ? » :
+
+- `ext__smartctrl__get_disks` : santé de chaque disque, par cible : état (ok, attention, critique), modèle, type, température, heures de fonctionnement, secteurs réalloués et en attente, usure, écritures, problèmes détectés, date du dernier relevé et données périmées. Filtres : cible, disque, problèmes seulement ;
+- `ext__smartctrl__get_disk_detail` : tous les attributs SMART du dernier relevé d'un disque, avec la date de leur dernier changement, les seuils, les problèmes et la tendance (usure, Go écrits par jour, température minimale, maximale et moyenne).
+
+Les outils lisent le **dernier relevé enregistré** : ils ne lancent ni `smartctl` ni connexion SSH. Ils sont accessibles à tous les tokens MCP, y compris « Utilisateur limité » : ils ne transmettent jamais l'adresse de la cible, l'utilisateur, le mot de passe, la clé SSH ni la clé push, et le numéro de série est réduit à ses 4 derniers caractères.
+
 # FAQ / dépannage
 
 **Aucune commande SMART n'est créée.**
