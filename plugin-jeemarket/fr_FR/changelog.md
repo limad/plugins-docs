@@ -13,6 +13,14 @@ pluginId: jeemarket
 
 # 04/12/2026
 
+- **Gains plus fiables** : si le Market ajoute ou déplace une colonne dans « Mes ventes », les montants restent justes. Si la page change trop pour être lue, les gains ne sont plus remis à zéro : ils restent inchangés, la modale Santé le signale, et la reconstitution d'historique refuse de s'exécuter au lieu d'écrire des zéros
+- **Historique** : la reconstitution remplace aussi les relevés du début du premier mois, et l'ancien historique est conservé si elle échoue
+- **Paiements** : plus de fausse alerte de paiement si l'historique des versements du Market devient illisible
+- Une vente datée du lendemain (décalage d'heure avec le Market) n'est plus comptée dans les gains du mois et de l'année avant son jour
+- **Liste des plugins** : si quelques fiches du Market ne répondent pas, ces plugins gardent leurs informations précédentes au lieu de disparaître pendant 6 heures, et la liste est relue à l'actualisation suivante ; la modale Santé affiche « réussi avec avertissement »
+- **Promotion GitHub** : Jeedom vérifie lui-même que le commit à fusionner vient bien de la branche source, et que l'id du plugin a été tapé pour un passage en stable
+- Une commande d'alerte ou d'annonce en erreur n'interrompt plus l'actualisation ; deux actualisations ne peuvent plus tourner en même temps même si Jeedom ne peut pas créer son fichier de contrôle (erreur affichée)
+- Modale Santé : le bouton « Actualiser » n'est plus bloqué si le rechargement échoue ; les boutons Historique, Défaut config et Configuration avancée ont un libellé lisible par les lecteurs d'écran
 - Correction : **« Dépôt GitHub non renseigné ou invalide dans la fiche du plugin »** affiché pour tous les plugins. Le Market ne renvoie plus le dépôt ni les branches GitHub dans le détail d'un plugin ; JeeMarket les lit désormais comme la page d'édition de la fiche. Le Market ne fournit plus le commit publié par branche : le test des branches indique donc seulement que la branche existe sur GitHub, avec son dernier commit
 - **Paiements** : JeeMarket lit le nouvel historique **Mes versements** du Market. Un paiement est détecté dès qu'une ligne apparaît (montant, date et mode dans l'alerte), même si de nouvelles ventes ont déjà fait remonter le solde en cours (l'ancienne règle « solde repassé à 0 » ratait alors le paiement ; elle reste en repli si l'historique est absent). Le dernier versement s'affiche dans la modale « Gains et plugins » et dans le panel Statistiques
 - **Écart bêta / stable** : JeeMarket reprend la colonne « Différence stable/bêta » de la vue « Statut de mes plugins » du Market. L'écart de la modale Market et du panneau mobile ne s'affiche que si le Market donne la stable différente de la bêta, et la mise à jour forcée de la stable est grisée quand elles sont identiques
