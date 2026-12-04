@@ -303,6 +303,21 @@ pluginId: limad44
 </div>
 
 <div class="plugin-card">
+	<a class="plugin-card__header" href="{{site.baseurl}}/plugin-docker_ctrl/{{page.lang}}">
+	<img src="{{site.baseurl}}/plugin-docker_ctrl/images/docker_ctrl_icon.png" alt="docker_ctrl">
+	<div>
+		<h2 class="plugin-card__name">Docker Ctrl</h2>
+		<span class="plugin-card__id">docker_ctrl</span>
+	</div>
+	</a>
+	<p class="plugin-card__desc">Docker container management from Jeedom: one device per container, creation with docker run or docker compose, template assistant, updates, backups.</p>
+	<div class="plugin-card__links">
+	<a href="{{site.baseurl}}/plugin-docker_ctrl/{{page.lang}}">Documentation</a>
+	<a href="{{site.baseurl}}/plugin-docker_ctrl/{{page.lang}}/changelog">Changelog</a>
+	</div>
+</div>
+
+<div class="plugin-card">
 	<a class="plugin-card__header" href="{{site.baseurl}}/plugin-pulseCounter/fr_FR">
 	<img src="{{site.market}}/filestore/market/plugin/images/pulseCounter_icon.png" alt="pulseCounter">
 	<div>

@@ -29,7 +29,7 @@
 
 			<!-- Logo (center) -->
 			<a class="nav-logo" href="{{site.baseurl}}">
-				<img src="{{site.market}}/filestore/market/plugin/images/{{page.pluginId}}_icon.png"
+				<img src="{% if page.icon %}{{site.baseurl}}{{page.icon}}{% else %}{{site.market}}/filestore/market/plugin/images/{{page.pluginId}}_icon.png{% endif %}"
 					alt="{{ page.pluginId }}">
 			</a>
 
