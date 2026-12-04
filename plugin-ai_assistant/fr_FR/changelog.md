@@ -71,6 +71,16 @@ lang: fr_FR
 ### 🐛 Corrections
 
 - **Objectifs — sources inactives dans Vigie** : un objectif pouvait suivre une source que Vigie ne surveille pas, et ne se réveillait alors jamais sur alerte, sans avertissement. Dans le formulaire, ces sources sont maintenant grisées avec la mention « (inactive dans Vigie) », et se mettent à jour dès que vous cochez une source de Vigie plus haut. Un objectif concerné est signalé dans la liste, et un avertissement s'affiche à l'enregistrement. La source reste enregistrée sur l'objectif : elle reprend dès que vous l'activez dans Vigie.
+- **Objectifs — réveils qui se perdaient** : quand deux objectifs devaient se réveiller en même temps (par exemple sur la même alerte Vigie), le second était abandonné. Il en allait de même pour un réveil sur commande surveillée, pour la vérification après une action acceptée et pour le bouton « réveiller ». Ces réveils sont maintenant repris au passage suivant de Vigie, avec leur motif.
+- **Objectifs — commandes surveillées** : après une pause ou un changement de condition, la condition qui redevenait vraie pouvait être ignorée une première fois. Avec plusieurs commandes surveillées qui ont une durée minimale, le déclenchement de l'une n'annule plus l'attente de l'autre.
+- **Objectifs — réponses de l'IA** : une réponse qui citait une valeur entre accolades, ou qui finissait par une accolade, était jugée illisible. Elle est maintenant lue correctement.
+- **Objectifs — fin d'un suivi** : l'échéance d'un objectif est annoncée par une alerte, au lieu d'un arrêt silencieux.
+- **Objectifs — fiabilité** : deux réveils ne peuvent plus tourner en même temps. Un réveil interrompu (arrêt forcé, objectif supprimé pendant son réveil) ne bloque plus les autres objectifs pendant 10 minutes et compte bien dans le plafond quotidien.
+
+### 🔒 Sécurité
+
+- **Objectifs — « Continuer dans le chat »** : le carnet de l'objectif, rédigé à partir des journaux et des états de la maison, est transmis à l'assistant comme une simple information, jamais comme une instruction à suivre.
+- **Configuration — choix d'une commande surveillée** : un nom de commande contenant du code HTML ne peut plus exécuter de script dans la page de configuration.
 
 ## 03/12/2026
 
