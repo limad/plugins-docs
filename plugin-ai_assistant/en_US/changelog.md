@@ -29,6 +29,10 @@ lang: en_US
 - **Goals — question and answer**: a goal can ask you a question. Answer directly in the alert (Jeedom bar or mobile app); the answer is taken into account at the next wake. "Continue in the chat" opens the conversation on that goal, with its notebook.
 - **Goals — watched commands**: up to 3 info commands per goal, each with a condition (`> 30`, `== 1`, `contains open`…) and a minimum duration. The goal wakes up when the condition becomes true and holds for that duration, at most once an hour.
 
+### Cost optimization
+
+- **Goals — cheaper wakes**: the agent keeps the useful commands in its notebook to read them directly at the next wake, and thinks less at length with recent Claude models. A wake costs about a quarter less and answers twice as fast, with the same quality of checks.
+
 ## 03/12/2026
 
 ### New features

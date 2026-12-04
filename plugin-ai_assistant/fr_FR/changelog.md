@@ -64,6 +64,10 @@ lang: fr_FR
 - **Objectifs — question et réponse** : un objectif peut vous poser une question. Répondez directement dans l'alerte (barre de Jeedom ou application mobile) ; la réponse est prise en compte au réveil suivant. « Continuer dans le chat » ouvre la conversation sur cet objectif, avec son carnet.
 - **Objectifs — commandes surveillées** : jusqu'à 3 commandes info par objectif, chacune avec une condition (`> 30`, `== 1`, `contains ouvert`…) et une durée minimale. L'objectif se réveille quand la condition devient vraie et tient la durée, au plus une fois par heure.
 
+### ⚡ Optimisation des coûts
+
+- **Objectifs — réveils plus économes** : l'agent note dans son carnet les commandes utiles pour les relire directement au réveil suivant, et réfléchit moins longuement avec les modèles Claude récents. Un réveil coûte environ un quart de moins et répond deux fois plus vite, avec la même qualité de vérification.
+
 ## 03/12/2026
 
 ### ✨ Nouveautés
