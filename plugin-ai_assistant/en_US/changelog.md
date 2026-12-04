@@ -36,6 +36,16 @@ lang: en_US
 ### Fixes
 
 - **Goals — sources inactive in Vigie**: a goal could follow a source that Vigie does not watch, and then never woke up on an alert, without any warning. In the form, these sources are now greyed out with "(inactive in Vigie)", and update as soon as you tick a Vigie source above. An affected goal is flagged in the list, and a warning is shown when saving. The source stays saved on the goal: it resumes as soon as you enable it in Vigie.
+- **Goals — lost wakes**: when two goals had to wake at the same time (for example on the same Vigie alert), the second one was dropped. The same happened to a wake from a watched command, to the check after an accepted action and to the "wake" button. These wakes are now resumed at the next Vigie pass, with their reason.
+- **Goals — watched commands**: after a pause or a condition change, the condition becoming true again could be ignored once. With several watched commands that have a minimum duration, one of them firing no longer cancels the wait of another.
+- **Goals — AI answers**: an answer that quoted a value between braces, or ended with a brace, was considered unreadable. It is now read correctly.
+- **Goals — end of a follow-up**: a goal's end date is announced by an alert, instead of a silent stop.
+- **Goals — reliability**: two wakes can no longer run at the same time. An interrupted wake (forced stop, goal deleted during its wake) no longer blocks the other goals for 10 minutes and is counted in the daily cap.
+
+### Security
+
+- **Goals — "Continue in the chat"**: the goal's notebook, written from the house logs and states, is passed to the assistant as plain information, never as an instruction to follow.
+- **Configuration — choosing a watched command**: a command name containing HTML code can no longer run a script in the configuration page.
 
 ## 03/12/2026
 
