@@ -11,6 +11,13 @@ pluginId: jeemarket
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 04/12/2026
+
+- Correction : **« Dépôt GitHub non renseigné ou invalide dans la fiche du plugin »** affiché pour tous les plugins. Le Market ne renvoie plus le dépôt ni les branches GitHub dans le détail d'un plugin ; JeeMarket les lit désormais comme la page d'édition de la fiche. Le Market ne fournit plus le commit publié par branche : le test des branches indique donc seulement que la branche existe sur GitHub, avec son dernier commit, et l'**écart** entre bêta et stable se calcule sur les dates de publication
+- Un plugin sans dépôt GitHub dans sa fiche affiche « Aucun dépôt GitHub renseigné dans la fiche Market » (et « Dépôt GitHub invalide » seulement s'il est mal saisi)
+- Correction d'affichage : les colonnes chiffrées des modales Santé, Gains et Market sont de nouveau alignées sous leur en-tête
+- Correction d'affichage : les montants de « Répartition par plugin » du panel Statistiques sont lisibles en thème sombre
+
 # 03/12/2026
 
 - Correction : une **panne passagère du Market** (erreur 502/503/504) n'est plus signalée comme un changement de structure de la page : le message indique « Market indisponible » (avertissement), sans sauvegarde de la page d'erreur, et la validation du compte ne conclut plus à tort à un compte non développeur
