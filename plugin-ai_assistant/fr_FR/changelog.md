@@ -68,6 +68,10 @@ lang: fr_FR
 
 - **Objectifs — réveils plus économes** : l'agent note dans son carnet les commandes utiles pour les relire directement au réveil suivant, et réfléchit moins longuement avec les modèles Claude récents. Un réveil coûte environ un quart de moins et répond deux fois plus vite, avec la même qualité de vérification.
 
+### 🐛 Corrections
+
+- **Objectifs — sources inactives dans Vigie** : un objectif pouvait suivre une source que Vigie ne surveille pas, et ne se réveillait alors jamais sur alerte, sans avertissement. Dans le formulaire, ces sources sont maintenant grisées avec la mention « (inactive dans Vigie) », et se mettent à jour dès que vous cochez une source de Vigie plus haut. Un objectif concerné est signalé dans la liste, et un avertissement s'affiche à l'enregistrement. La source reste enregistrée sur l'objectif : elle reprend dès que vous l'activez dans Vigie.
+
 ## 03/12/2026
 
 ### ✨ Nouveautés
