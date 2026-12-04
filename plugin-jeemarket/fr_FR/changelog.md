@@ -13,6 +13,7 @@ pluginId: jeemarket
 
 # 04/12/2026
 
+- JeeMarket n'est plus proposé pour les installations **Docker**
 - **Gains plus fiables** : si le Market ajoute ou déplace une colonne dans « Mes ventes », les montants restent justes. Si la page change trop pour être lue, les gains ne sont plus remis à zéro : ils restent inchangés, la modale Santé le signale, et la reconstitution d'historique refuse de s'exécuter au lieu d'écrire des zéros
 - **Historique** : la reconstitution remplace aussi les relevés du début du premier mois, et l'ancien historique est conservé si elle échoue
 - **Paiements** : plus de fausse alerte de paiement si l'historique des versements du Market devient illisible
