@@ -13,7 +13,9 @@ pluginId: jeemarket
 
 # 04/12/2026
 
-- Correction : **« Dépôt GitHub non renseigné ou invalide dans la fiche du plugin »** affiché pour tous les plugins. Le Market ne renvoie plus le dépôt ni les branches GitHub dans le détail d'un plugin ; JeeMarket les lit désormais comme la page d'édition de la fiche. Le Market ne fournit plus le commit publié par branche : le test des branches indique donc seulement que la branche existe sur GitHub, avec son dernier commit, et l'**écart** entre bêta et stable se calcule sur les dates de publication
+- Correction : **« Dépôt GitHub non renseigné ou invalide dans la fiche du plugin »** affiché pour tous les plugins. Le Market ne renvoie plus le dépôt ni les branches GitHub dans le détail d'un plugin ; JeeMarket les lit désormais comme la page d'édition de la fiche. Le Market ne fournit plus le commit publié par branche : le test des branches indique donc seulement que la branche existe sur GitHub, avec son dernier commit
+- **Paiements** : JeeMarket lit le nouvel historique **Mes versements** du Market. Un paiement est détecté dès qu'une ligne apparaît (montant, date et mode dans l'alerte), même si de nouvelles ventes ont déjà fait remonter le solde en cours (l'ancienne règle « solde repassé à 0 » ratait alors le paiement ; elle reste en repli si l'historique est absent). Le dernier versement s'affiche dans la modale « Gains et plugins » et dans le panel Statistiques
+- **Écart bêta / stable** : JeeMarket reprend la colonne « Différence stable/bêta » de la vue « Statut de mes plugins » du Market. L'écart de la modale Market et du panneau mobile ne s'affiche que si le Market donne la stable différente de la bêta, et la mise à jour forcée de la stable est grisée quand elles sont identiques
 - Un plugin sans dépôt GitHub dans sa fiche affiche « Aucun dépôt GitHub renseigné dans la fiche Market » (et « Dépôt GitHub invalide » seulement s'il est mal saisi)
 - Correction d'affichage : les colonnes chiffrées des modales Santé, Gains et Market sont de nouveau alignées sous leur en-tête
 - Correction d'affichage : les montants de « Répartition par plugin » du panel Statistiques sont lisibles en thème sombre

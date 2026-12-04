@@ -24,7 +24,7 @@ Dans la **configuration du plugin**, renseigner l'**email** et le **mot de passe
 
 Cases d'alerte :
  - être alerté lorsque le solde non payé évolue ;
- - être alerté lorsque le paiement est détecté (le solde non payé repasse à 0).
+ - être alerté lorsque le paiement est détecté : nouvelle ligne dans l'historique **Mes versements** du Market, avec le montant, la date et le mode de versement (sans cet historique, quand le solde non payé repasse à 0).
 
 Choisir la **commande** (type message) qui enverra ces alertes ; vide = aucune alerte envoyée.
 
@@ -45,10 +45,10 @@ Les gains sont historisés. Le rafraîchissement automatique a lieu toutes les h
 Le bouton **Historique** de la barre de l'équipement reconstitue l'**historique mensuel des gains** à partir de **toutes les ventes du Market** : un point par mois pour le gain du mois, le gain de l'année (remis à zéro chaque janvier), le cumul total (commande **Gains cumulés**) et, pour les plugins dont la commande par plugin existe déjà (vendus dans l'année), le gain du mois et de l'année. Les points déjà présents sur la période sont remplacés (ré-exécutable sans doublon). La purge d'historique est désactivée sur ces commandes pour que les points anciens ne soient pas effacés par le nettoyage de Jeedom.
 
 #### 5 - Modale « Gains et plugins »
-Bouton **Gains et plugins** de la page du plugin (ou icône € de la barre de l'équipement). Affiche les gains par période, puis un tableau de vos plugins (installations, achats, téléchargements, note, gains du mois, de l'année et total). Les données viennent du cache ; le bouton **Actualiser depuis le Market** force une mise à jour complète. L'option **Plugins exclus des gains** (page de l'équipement) écarte les ventes de plugins repris d'un autre développeur.
+Bouton **Gains et plugins** de la page du plugin (ou icône € de la barre de l'équipement). Affiche les gains par période, le **dernier versement** reçu (montant, date, mode, nombre et total des versements), puis un tableau de vos plugins (installations, achats, téléchargements, note, gains du mois, de l'année et total). Les données viennent du cache ; le bouton **Actualiser depuis le Market** force une mise à jour complète. L'option **Plugins exclus des gains** (page de l'équipement) écarte les ventes de plugins repris d'un autre développeur.
 
 #### 5 bis - Modale « Market »
-Bouton **Market** de la page du plugin (ou icône outils de la barre de l'équipement). Diagnostic côté Market, **sans aucune action sur GitHub**. Pour chaque plugin : badge **privé** (obtenu uniquement sur invitation/clé du développeur) ou **public**, date des versions **bêta** et **stable** connues du Market, et **écart** en jours entre elles (en orange si une branche est en retard ; deux versions publiées le même jour sont considérées synchronisées). Le lien **À quoi sert cette fenêtre ?** en haut de la modale rappelle le rôle de chaque colonne et de chaque bouton.
+Bouton **Market** de la page du plugin (ou icône outils de la barre de l'équipement). Diagnostic côté Market, **sans aucune action sur GitHub**. Pour chaque plugin : badge **privé** (obtenu uniquement sur invitation/clé du développeur) ou **public**, date des versions **bêta** et **stable** connues du Market, et **écart** en jours entre elles (en orange si une branche est en retard), affiché seulement quand le Market indique une **stable différente de la bêta** (sa vue « Statut de mes plugins »). Le bouton de mise à jour forcée de la stable est grisé quand le Market la donne identique à la bêta. Une **release en cours** sur le Market apparaît en badge à côté du nom. Le lien **À quoi sert cette fenêtre ?** en haut de la modale rappelle le rôle de chaque colonne et de chaque bouton.
 - **Test GitHub** (bouton fiole, ou **Tout tester**) : vérifie le jeton GitHub (celui des fonctions GitHub de la configuration du plugin ; le Market ne transmet plus le jeton de la fiche, un dépôt privé demande donc ce jeton), l'accès au dépôt et l'existence des branches, et affiche le dernier commit GitHub de chaque branche (le Market ne fournit plus le commit qu'il a publié : pas de comparaison). Permet d'écarter un jeton expiré, un dépôt inaccessible ou une branche inexistante. Une branche laissée vide sur la fiche Market est signalée **non renseignée** (le Market ne publie pas cette version). Aucun jeton n'est affiché, stocké ni loggé.
 - **Forcer MAJ** (boutons Bêta / Stable, **usage exceptionnel**) : demande au Market de relire GitHub immédiatement, sans attendre son scan quotidien. Les utilisateurs du plugin voient alors la mise à jour tout de suite, sans changelog : à réserver aux urgences. Un plugin et une branche à la fois, confirmation obligatoire, action tracée en `warning` dans le log.
 
@@ -102,7 +102,7 @@ Chaque jour, à l'heure choisie (tolérance de 30 minutes si Jeedom était occup
 #### 5 quinquies - Panneau mobile
 Vue compacte pour téléphone, dans l'application mobile Jeedom (menu des panneaux de plugins). À activer dans la page du plugin : **Afficher le panneau mobile**. En lecture seule, depuis le cache (aucune requête au Market à l'ouverture) :
 - soldes **En cours** et **Versé**, gains du **jour**, des **7 jours**, du **mois**, de l'**année** et **total** ;
-- une carte par plugin : gains du mois / de l'année (si le plugin a des ventes), date des versions **bêta** et **stable** connues du Market, et écart entre elles (**bêta +N j** quand la stable est en retard, **stable à jour** sinon) ;
+- une carte par plugin : gains du mois / de l'année (si le plugin a des ventes), date des versions **bêta** et **stable** connues du Market, et écart entre elles (**bêta +N j** quand la stable est en retard, **stable ≠ bêta** quand le Market les donne différentes sans retard de date, **stable à jour** sinon) ;
 - si les fonctions GitHub sont activées : dernier état GitHub connu de chaque plugin, à savoir badges **CI** par branche, commits **à promouvoir** (→ bêta, → stable), issues, PR, Dependabot et alertes de sécurité. Cet état est mis à jour par le bouton **GitHub** du panneau (lecture seule) et à chaque analyse des modales **GitHub** et **Suivi GitHub** ;
 - recherche et tri (nom, gains du mois, dernière bêta, écart bêta / stable, **GitHub à traiter**) ; le bouton **Market** relit le Market comme la modale « Gains et plugins ».
 
@@ -111,7 +111,7 @@ Les promotions GitHub et le **Forcer MAJ** du Market restent réservés à l'int
 #### 5 sexies - Panel « Statistiques » (desktop)
 Page de synthèse des ventes, dans le menu **Accueil** de Jeedom. À activer dans la page du plugin : **Afficher le panneau desktop**. En lecture seule, depuis le cache rempli par le rafraîchissement horaire (aucune requête au Market à l'ouverture) ; le bouton **Actualiser** relit le Market tout de suite et le panel se met aussi à jour seul quand le rafraîchissement horaire change les gains ou les soldes.
 - choix du **mois** (liste ou flèches, 12 mois d'historique plus le mois en cours) ;
-- **chiffres clés** : gains du mois et évolution par rapport au mois précédent (à date pour le mois en cours), **projection** de fin de mois au rythme actuel, nombre de **ventes** et gain moyen par vente, **moyenne par jour** et jours avec ventes, **meilleur jour**, **plugin n°1** et sa part, solde **en cours** / **versé** ;
+- **chiffres clés** : gains du mois et évolution par rapport au mois précédent (à date pour le mois en cours), **projection** de fin de mois au rythme actuel, nombre de **ventes** et gain moyen par vente, **moyenne par jour** et jours avec ventes, **meilleur jour**, **plugin n°1** et sa part, solde **en cours** / **versé** et dernier versement **reçu** ;
 - **Gains par jour** : colonnes par jour, moyenne du mois, cumul du mois et cumul du mois précédent pour comparer ;
 - **Gains par jour et par plugin** : colonnes empilées (les 6 premiers plugins du mois, les autres regroupés) ;
 - **Répartition par plugin** du mois (montant et part) ;
