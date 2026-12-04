@@ -33,6 +33,10 @@ lang: en_US
 
 - **Goals — cheaper wakes**: the agent keeps the useful commands in its notebook to read them directly at the next wake, and thinks less at length with recent Claude models. A wake costs about a quarter less and answers twice as fast, with the same quality of checks.
 
+### Fixes
+
+- **Goals — sources inactive in Vigie**: a goal could follow a source that Vigie does not watch, and then never woke up on an alert, without any warning. In the form, these sources are now greyed out with "(inactive in Vigie)", and update as soon as you tick a Vigie source above. An affected goal is flagged in the list, and a warning is shown when saving. The source stays saved on the goal: it resumes as soon as you enable it in Vigie.
+
 ## 03/12/2026
 
 ### New features
