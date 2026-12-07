@@ -107,10 +107,12 @@ Chaque jour, à l'heure choisie (tolérance de 30 minutes si Jeedom était occup
 
 #### 5 quinquies - Panneau mobile
 Vue compacte pour téléphone, dans l'application mobile Jeedom (menu des panneaux de plugins). À activer dans la page du plugin : **Afficher le panneau mobile**. En lecture seule, depuis le cache (aucune requête au Market à l'ouverture) :
-- soldes **En cours** et **Versé**, gains du **jour**, des **7 jours**, du **mois**, de l'**année** et **total** ;
-- une carte par plugin : gains du mois / de l'année (si le plugin a des ventes), date des versions **bêta** et **stable** connues du Market, et écart entre elles (**bêta +N j** quand la stable est en retard, **stable ≠ bêta** quand le Market les donne différentes sans retard de date, **stable à jour** sinon) ;
-- si les fonctions GitHub sont activées : dernier état GitHub connu de chaque plugin, à savoir badges **CI** par branche, commits **à promouvoir** (→ bêta, → stable), issues, PR, Dependabot et alertes de sécurité. Cet état est mis à jour par le bouton **GitHub** du panneau (lecture seule) et à chaque analyse des modales **GitHub** et **Suivi GitHub** ;
+- soldes **En cours** et **Versé**, gains d'**aujourd'hui** (journée en cours), des **7 jours**, du **mois**, de l'**année**, **total**, et nombre total de **ventes** ;
+- une carte par plugin : gains du **mois** et de l'**année** (si le plugin a des ventes), date des versions **bêta** et **stable** connues du Market, et écart entre elles (**bêta +N j** quand la stable est en retard, **stable ≠ bêta** quand le Market les donne différentes sans retard de date, **stable à jour** sinon) ;
+- si les fonctions GitHub sont activées : dernier état GitHub connu de chaque plugin, à savoir badges **CI** par branche (réussie, en échec, en cours, branche absente ; aucun badge sans CI), commits **à promouvoir** (→ bêta, → stable), issues, PR, Dependabot et alertes de sécurité. Cet état est mis à jour par le bouton **GitHub** du panneau (lecture seule) et à chaque analyse des modales **GitHub** et **Suivi GitHub** ;
 - recherche et tri (nom, gains du mois, dernière bêta, écart bêta / stable, **GitHub à traiter**) ; le bouton **Market** relit le Market comme la modale « Gains et plugins ».
+
+Les soldes et les gains suivent le même réglage que le panel desktop (**Partie financière du panel** de l'équipement Finances) : masqués, ils ne sont pas envoyés au téléphone.
 
 Les promotions GitHub et le **Forcer MAJ** du Market restent réservés à l'interface desktop.
 
