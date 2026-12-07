@@ -72,7 +72,7 @@ Fonction **désactivée par défaut**. Une fois activée, le bouton **GitHub** a
 Le code ne circule que dans un sens, **alpha → bêta → stable**, une étape à la fois, par **commit de merge** (jamais de rebase ni de push direct sur bêta ou stable). Un correctif urgent fait directement sur bêta ou stable doit ensuite être reporté sur alpha, sinon l'aperçu le signale à la promotion suivante.
 
 Vos branches peuvent porter **d'autres noms** (`dev`, `develop`, `master`, `main`…) :
-- les branches **bêta et stable** sont celles déclarées sur la **fiche Market** de chaque plugin (onglet GitHub de la fiche) : le plugin les lit automatiquement, plugin par plugin ; une branche laissée vide sur la fiche apparaît **non renseignée** et aucune promotion n'est possible vers elle ;
+- les branches **bêta et stable** sont celles déclarées sur la **fiche Market** de chaque plugin (onglet GitHub de la fiche) : le plugin les lit automatiquement, plugin par plugin ; une branche laissée vide sur la fiche apparaît **non renseignée** et aucune promotion n'est possible vers elle ; un plugin jamais publié en stable affiche simplement **pas de stable**, sans avertissement ;
 - la branche de **développement**, que le Market ne connaît pas, se règle une fois pour toutes dans la configuration du plugin (`alpha` par défaut). Si elle n'existe pas dans un dépôt, seule la promotion bêta → stable est utilisable pour ce plugin.
 
 **Dépôts à 2 branches** (option de la configuration du plugin) : si vos dépôts n'ont que les branches bêta et stable de la fiche Market (par exemple `beta` et `master`), sans branche de développement, cochez **Dépôts à 2 branches**. Les modales **GitHub** et **Suivi GitHub** n'affichent alors plus la colonne développement, et la seule promotion proposée est **bêta → stable**.
@@ -98,7 +98,7 @@ Bouton **Suivi GitHub** de la page du plugin (ou icône presse-papiers coché de
 Permissions du jeton (lecture) selon les informations voulues : **Commit statuses** et **Actions** (CI), **Issues**, **Pull requests**, **Dependabot alerts**. Une information refusée par le jeton s'affiche **n/d** sans bloquer les autres.
 
 #### 5 ter - Modale « Mes boxs »
-Boxs enregistrées sur votre compte Market (URL, IP, version, dernière synchronisation), service pack et état des services, et état public des services Jeedom (status.jeedom.com).
+Boxs enregistrées sur votre compte Market (URL, IP, matériel, version, création et dernière synchronisation, à l'heure du Market, c'est-à-dire de Paris), service pack et état des services, et état public des services Jeedom (status.jeedom.com).
 
 #### 5 quater - Annonce quotidienne
 Sur la page de l'équipement, section **Annonce quotidienne** : cochez *Activer*, choisissez l'**heure**, la **commande** message qui lira ou enverra l'annonce (par exemple la commande « Speak » d'une enceinte Alexa ; vide = aucune annonce envoyée) le champ **titre** (son nom est lu sur la commande : « Volume » pour « Faire parler Alexa » ; vide = rien n'est transmis avec une commande dédiée) et, si besoin, le **texte**. Balises : `#gain_jour#`, `#gain_7j#`, `#gain_mois#`, `#gain_annee#`, `#solde_np#`, `#solde_total#`, `#name#` (montants en euros, virgule décimale). Texte par défaut : « Gains du jour : #gain_jour# euros. Solde en cours : #solde_np# euros. »
@@ -125,7 +125,7 @@ Page de synthèse des ventes, dans le menu **Accueil** de Jeedom. À activer dan
 - **Répartition par plugin** du mois (montant et part) ;
 - **Mois en cours et 12 précédents** : gains et nombre de ventes par mois ; un clic sur un mois l'affiche ;
 - un mois sans vente affiche un simple message à la place des graphiques du mois ;
-- onglet **Installations** : nombre d'installations actuel de chaque plugin avec sa variation sur 7 et 30 jours (dès que l'historique remonte assez loin), et son évolution : écart depuis le premier relevé, pour les plugins dont le nombre a changé (8 au plus, bouton **Tous** pour les autres) ; tant qu'aucun nombre n'a changé, un message indique depuis quand l'historique se constitue.
+- onglet **Installations** : nombre d'installations actuel de chaque plugin avec sa variation sur 7 et 30 jours (dès que l'historique remonte assez loin), et son évolution : écart depuis le début de la période choisie (**7 j**, **30 j** par défaut, **3 mois**, **12 mois** ou **Tout**), pour les plugins dont le nombre a changé (8 au plus, bouton **Tous** pour les autres) ; glisser sur le graphique zoome sur une plage, **Annuler le zoom** revient à la période. Quand rien n'a changé sur la période, un message indique depuis quand l'historique existe.
 
 Chaque plugin garde la même couleur dans tous les graphiques des deux onglets. Les axes suivent le thème clair ou sombre de Jeedom, et les boutons (onglets, mois, Actualiser) s'utilisent au clavier.
 
