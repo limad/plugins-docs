@@ -19,30 +19,36 @@ Le Market n'ayant pas d'API publique pour ces données, le plugin lit les pages 
 #### 2 - Configuration du plugin
 Installer et activer le plugin. Le compte Market et, en option, GitHub se configurent ici ; les commandes de notification se choisissent sur l'équipement (sections *Alertes* et *Annonce quotidienne*).
 
-#### 3 - Équipement
-Dans la **configuration du plugin**, renseigner l'**email** et le **mot de passe** du Market puis cliquer sur **Enregistrer et tester le compte** (l'œil affiche le mot de passe saisi). Les deux sont enregistrés **chiffrés pour cette box** (voir *Données et confidentialité*) ; le mot de passe n'est plus jamais réaffiché : laissez le champ vide pour conserver celui enregistré. Le plugin se connecte au Market et vérifie qu'il s'agit bien d'un **compte développeur** (un simple utilisateur est refusé) : seulement dans ce cas, l'équipement **JeeMarket** est créé. Il n'y a **qu'un seul équipement** (pas de bouton Ajouter ni Dupliquer). Les comptes avec **code à 2 facteurs** ne sont pas gérés. À la mise à jour, les identifiants des anciens équipements sont repris dans la configuration du plugin.
+#### 3 - Équipements
+Dans la **configuration du plugin**, renseigner l'**email** et le **mot de passe** du Market puis cliquer sur **Enregistrer et tester le compte** (l'œil affiche le mot de passe saisi). Les deux sont enregistrés **chiffrés pour cette box** (voir *Données et confidentialité*) ; le mot de passe n'est plus jamais réaffiché : laissez le champ vide pour conserver celui enregistré. Le plugin se connecte au Market et vérifie qu'il s'agit bien d'un **compte développeur** (un simple utilisateur est refusé) : seulement dans ce cas, deux équipements sont créés (pas de bouton Ajouter ni Dupliquer) :
 
-Cases d'alerte :
+ - **JeeMarket Finances** : soldes, versements, gains par période et par plugin, alertes et annonce quotidienne ;
+ - **JeeMarket Technique** : fiches de vos plugins sur le Market, nombre d'installations par plugin, branches, GitHub et boxs.
+
+Chacun interroge le Market de son côté : si vous ne publiez que des **plugins gratuits**, désactivez simplement l'équipement **Finances**, l'équipement Technique continue seul (les gains disparaissent alors des modales, du panel et du panneau mobile). À la mise à jour du plugin, l'équipement existant devient l'équipement Finances (commandes, historiques et réglages inchangés) et l'équipement Technique est créé dans le même objet ; les commandes d'installations y sont déplacées avec leur historique. Les comptes avec **code à 2 facteurs** ne sont pas gérés. À la mise à jour, les identifiants des anciens équipements sont repris dans la configuration du plugin.
+
+Cases d'alerte (équipement Finances) :
  - être alerté lorsque le solde non payé évolue ;
  - être alerté lorsque le paiement est détecté : nouvelle ligne dans l'historique **Mes versements** du Market, avec le montant, la date et le mode de versement (sans cet historique, quand le solde non payé repasse à 0).
 
 Choisir la **commande** (type message) qui enverra ces alertes ; vide = aucune alerte envoyée.
 
 #### 4 - Commandes
-| Commande | Contenu |
-|---|---|
-| Solde total | Montant déjà versé |
-| Solde non payé | Montant en cours (non encore reversé) |
-| Gain du jour / 7 derniers jours / du mois / de l'année | Somme de la part développeur des ventes de la période |
-| Gains cumulés | Somme de la part développeur de toutes les ventes (total gagné) |
-| Gain mois - *plugin* / Gain année - *plugin* | Mêmes gains pour chaque plugin vendu dans l'année |
-| Rafraichir | Lance une actualisation immédiate |
+| Équipement | Commande | Contenu |
+|---|---|---|
+| Finances | Solde total | Montant déjà versé |
+| Finances | Solde non payé | Montant en cours (non encore reversé) |
+| Finances | Gain du jour / 7 derniers jours / du mois / de l'année | Somme de la part développeur des ventes de la période |
+| Finances | Gains cumulés | Somme de la part développeur de toutes les ventes (total gagné) |
+| Finances | Gain mois - *plugin* / Gain année - *plugin* | Mêmes gains pour chaque plugin vendu dans l'année |
+| Technique | Installations - *plugin* | Nombre d'installations de chaque plugin publié (historisé) |
+| Les deux | Rafraichir | Lance une actualisation immédiate de l'équipement |
 
 Les commandes utilisent les widgets **iso** (installés avec le plugin). Le bouton **Défaut config** de l'équipement recrée les commandes de base manquantes et réapplique ces widgets, sans écraser un autre widget choisi. Le **mode édition** (icône crayon) du tableau des commandes permet d'ajuster nom, unité, min/max, visibilité et historisation.
 
-Les gains sont historisés. Le rafraîchissement automatique a lieu toutes les heures (le détail des plugins, toutes les 6 heures) ; le bouton « Actualiser » force une mise à jour immédiate.
+Les gains sont historisés. Le rafraîchissement automatique a lieu toutes les heures pour l'équipement Finances et toutes les 6 heures pour l'équipement Technique (détail des plugins) ; le bouton « Actualiser » force une mise à jour immédiate.
 
-Le bouton **Historique** de la barre de l'équipement reconstitue l'**historique mensuel des gains** à partir de **toutes les ventes du Market** : un point par mois pour le gain du mois, le gain de l'année (remis à zéro chaque janvier), le cumul total (commande **Gains cumulés**) et, pour les plugins dont la commande par plugin existe déjà (vendus dans l'année), le gain du mois et de l'année. Les points déjà présents sur la période (depuis le 1er du premier mois) sont remplacés en une seule opération : ré-exécutable sans doublon, et l'ancien historique est conservé si l'opération échoue. Si le tableau « Mes ventes » du Market est introuvable ou illisible, rien n'est modifié. La purge d'historique est désactivée sur ces commandes pour que les points anciens ne soient pas effacés par le nettoyage de Jeedom.
+Le bouton **Historique** de la barre de l'équipement Finances reconstitue l'**historique mensuel des gains** à partir de **toutes les ventes du Market** : un point par mois pour le gain du mois, le gain de l'année (remis à zéro chaque janvier), le cumul total (commande **Gains cumulés**) et, pour les plugins dont la commande par plugin existe déjà (vendus dans l'année), le gain du mois et de l'année. Les points déjà présents sur la période (depuis le 1er du premier mois) sont remplacés en une seule opération : ré-exécutable sans doublon, et l'ancien historique est conservé si l'opération échoue. Si le tableau « Mes ventes » du Market est introuvable ou illisible, rien n'est modifié. La purge d'historique est désactivée sur ces commandes pour que les points anciens ne soient pas effacés par le nettoyage de Jeedom.
 
 #### 5 - Modale « Gains et plugins »
 Bouton **Gains et plugins** de la page du plugin (ou icône € de la barre de l'équipement). Affiche les gains par période, le **dernier versement** reçu (montant, date, mode, nombre et total des versements), puis un tableau de vos plugins (installations, achats, téléchargements, note, gains du mois, de l'année et total). Les données viennent du cache ; le bouton **Actualiser depuis le Market** force une mise à jour complète. L'option **Plugins exclus des gains** (page de l'équipement) écarte les ventes de plugins repris d'un autre développeur.
@@ -116,6 +122,9 @@ Page de synthèse des ventes, dans le menu **Accueil** de Jeedom. À activer dan
 - **Gains par jour et par plugin** : colonnes empilées (les 6 premiers plugins du mois, les autres regroupés) ;
 - **Répartition par plugin** du mois (montant et part) ;
 - **12 derniers mois et mois en cours** : gains et nombre de ventes par mois ; un clic sur un mois l'affiche.
+- onglet **Installations** : nombre d'installations actuel de chaque plugin et son évolution (commandes de l'équipement Technique).
+
+L'onglet des gains est masqué si l'équipement **Finances** est désactivé, ou si aucun plugin publié n'est payant (réglage **Partie financière du panel** de l'équipement Finances pour forcer l'affichage ou le masquage).
 
 Les montants sont la part développeur (« Solde dû ») et excluent les **plugins exclus des gains** de l'équipement.
 
@@ -137,4 +146,4 @@ Si le plugin **MCP Server** (`mcp_jeedom`) est installé et actif, JeeMarket lui
 Les outils de lecture utilisent les données déjà en cache (aucune requête au Market). Aucun identifiant ni jeton n'est transmis, et les actions GitHub (promotions, Forcer MAJ) ne sont pas proposées à l'assistant.
 
 #### 6 - Santé et liens
-Sur la page du plugin : **Santé** affiche pour chaque équipement les contrôles (activation, identifiants, dernier refresh réussi, réussi avec avertissement (liste des plugins incomplète, tableau des ventes illisible) ou en échec, fraîcheur des données, alertes et commande d'alerte), les soldes et gains en direct et les gains par plugin, avec un bouton d'actualisation. **Liens** regroupe l'espace développeur du Market, la liste de vos plugins, la documentation, le changelog et la Community. **Assistance** ouvre une demande d'aide pré-remplie sur le forum.
+Sur la page du plugin : **Santé** affiche pour chaque équipement les contrôles (activation, identifiants, dernier refresh réussi, réussi avec avertissement (liste des plugins incomplète, tableau des ventes illisible) ou en échec, fraîcheur des données ; Finances : alertes et commande d'alerte), puis les soldes, gains en direct et gains par plugin (Finances) ou les installations par plugin (Technique), avec un bouton d'actualisation de l'équipement. **Liens** regroupe l'espace développeur du Market, la liste de vos plugins, la documentation, le changelog et la Community. **Assistance** ouvre une demande d'aide pré-remplie sur le forum.

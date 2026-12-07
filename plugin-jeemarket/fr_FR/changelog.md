@@ -13,11 +13,13 @@ pluginId: jeemarket
 
 # 07/12/2026
 
+- **Deux équipements** : **JeeMarket Finances** (soldes, versements, gains, alertes, annonce quotidienne) et **JeeMarket Technique** (fiches des plugins, installations par plugin, branches, GitHub, boxs). Chacun se rafraîchit seul : avec des plugins uniquement gratuits, désactivez l'équipement Finances. À la mise à jour, l'équipement existant devient l'équipement Finances sans perte (commandes, historiques, scénarios) et l'équipement Technique est créé, avec les commandes d'installations et leur historique
 - **Panel, nouvel onglet Installations** : nombre d'installations de chaque plugin publié et son évolution dans le temps (relevée à chaque actualisation de la liste des plugins)
 - Si aucun de vos plugins publiés n'est payant, l'onglet **Gains** du panel est masqué automatiquement (réglage « Partie financière du panel » sur l'équipement pour forcer l'affichage ou le masquage)
 - Configuration : l'email du compte développeur doit maintenant être une adresse valide (c'est l'email du compte, différent de votre identifiant Market)
 - Modale **Market**, test GitHub : chaque branche est de nouveau comparée au Market, par date (le Market ne fournit plus le commit publié). **GitHub repris** ou **non repris** si GitHub a des commits plus récents que la dernière reprise par le Market
 - Infobulles des boutons de la page de l'équipement et du tableau des commandes, qui ne s'affichaient plus
+- Panel **Statistiques** : un seul choix du mois (le second restait vide), onglet sélectionné bien visible, graphiques à la bonne largeur en changeant d'onglet, onglet Installations de nouveau utilisable sans recharger la page après une mise à jour du plugin
 
 # 04/12/2026
 
