@@ -16,6 +16,8 @@ pluginId: jeemarket
 - **Panel, nouvel onglet Installations** : nombre d'installations de chaque plugin publié et son évolution dans le temps (relevée à chaque actualisation de la liste des plugins)
 - Si aucun de vos plugins publiés n'est payant, l'onglet **Gains** du panel est masqué automatiquement (réglage « Partie financière du panel » sur l'équipement pour forcer l'affichage ou le masquage)
 - Configuration : l'email du compte développeur doit maintenant être une adresse valide (c'est l'email du compte, différent de votre identifiant Market)
+- Modale **Market**, test GitHub : chaque branche est de nouveau comparée au Market, par date (le Market ne fournit plus le commit publié). **GitHub repris** ou **non repris** si GitHub a des commits plus récents que la dernière reprise par le Market
+- Infobulles des boutons de la page de l'équipement et du tableau des commandes, qui ne s'affichaient plus
 
 # 04/12/2026
 
