@@ -31,6 +31,8 @@ pluginId: jeemarket
 - Modale **Mes boxs** : dates de création et de dernière synchronisation justes (elles étaient décalées d'une heure, deux l'été : une box synchronisée il y a 53 min apparaissait « il y a 1 min »), au format JJ/MM/AAAA HH:MM
 - Modales **GitHub** et **Suivi GitHub** : un plugin jamais publié en stable affiche **pas de stable** au lieu d'un avertissement « branche non renseignée » ; un dépôt sans CI est en gris (**Aucune CI**) et non plus en vert
 - Modale **GitHub** : dates au format JJ/MM/AAAA (heure du commit en infobulle), colonne **Développement** nommée comme les autres ; boutons des modales **GitHub**, **Suivi GitHub** et **Mes boxs** utilisables au clavier
+- Réglage **Partie financière du panel** : s'applique aussi aux modales **Gains et plugins** et **Santé** (soldes, gains et versements masqués, plus envoyés au navigateur)
+- Modale **Market**, test GitHub : un plugin jamais publié en stable affiche **pas de stable** au lieu de « branche non renseignée »
 
 # 04/12/2026
 

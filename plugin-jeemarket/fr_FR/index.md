@@ -129,7 +129,7 @@ Page de synthèse des ventes, dans le menu **Accueil** de Jeedom. À activer dan
 
 Chaque plugin garde la même couleur dans tous les graphiques des deux onglets. Les axes suivent le thème clair ou sombre de Jeedom, et les boutons (onglets, mois, Actualiser) s'utilisent au clavier.
 
-L'onglet des gains est masqué si l'équipement **Finances** est désactivé, ou si aucun plugin publié n'est payant (réglage **Partie financière du panel** de l'équipement Finances pour forcer l'affichage ou le masquage). Masquée, la partie financière n'est plus du tout envoyée au navigateur.
+L'onglet des gains est masqué si l'équipement **Finances** est désactivé, ou si aucun plugin publié n'est payant (réglage **Partie financière du panel** de l'équipement Finances pour forcer l'affichage ou le masquage). Masquée, la partie financière n'est plus du tout envoyée au navigateur. Le même réglage masque les soldes et les gains des modales **Gains et plugins** et **Santé**.
 
 Les montants sont la part développeur (« Solde dû ») et excluent les **plugins exclus des gains** de l'équipement.
 
