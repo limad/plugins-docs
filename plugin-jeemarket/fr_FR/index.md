@@ -117,14 +117,17 @@ Les promotions GitHub et le **Forcer MAJ** du Market restent réservés à l'int
 #### 5 sexies - Panel « Statistiques » (desktop)
 Page de synthèse des ventes, dans le menu **Accueil** de Jeedom. À activer dans la page du plugin : **Afficher le panneau desktop**. En lecture seule, depuis le cache rempli par le rafraîchissement horaire (aucune requête au Market à l'ouverture) ; le bouton **Actualiser** relit le Market tout de suite et le panel se met aussi à jour seul quand le rafraîchissement horaire change les gains ou les soldes.
 - choix du **mois** (liste ou flèches, 12 mois d'historique plus le mois en cours) ;
-- **chiffres clés** : gains du mois et évolution par rapport au mois précédent (à date pour le mois en cours), **projection** de fin de mois au rythme actuel, nombre de **ventes** et gain moyen par vente, **moyenne par jour** et jours avec ventes, **meilleur jour**, **plugin n°1** et sa part, solde **en cours** / **versé** et dernier versement **reçu** ;
-- **Gains par jour** : colonnes par jour, moyenne du mois, cumul du mois et cumul du mois précédent pour comparer ;
+- **chiffres clés** : gains du mois et évolution par rapport au mois précédent complet (pour le mois en cours : jours terminés comparés aux mêmes jours du mois précédent, la journée en cours étant incomplète), **projection** de fin de mois (gains du mois plus la moyenne des jours terminés sur les jours restants), nombre de **ventes** et gain moyen par vente, **moyenne par jour** (jours terminés) et jours avec ventes, **meilleur jour** (ex æquo signalés), **plugin n°1** et sa part, solde **en cours** / **versé** et dernier versement **reçu** ;
+- **Gains par jour** : colonnes par jour, moyenne par jour (dans la légende), cumul du mois et cumul du mois précédent pour comparer ;
 - **Gains par jour et par plugin** : colonnes empilées (les 6 premiers plugins du mois, les autres regroupés) ;
 - **Répartition par plugin** du mois (montant et part) ;
-- **12 derniers mois et mois en cours** : gains et nombre de ventes par mois ; un clic sur un mois l'affiche.
-- onglet **Installations** : nombre d'installations actuel de chaque plugin et son évolution (commandes de l'équipement Technique).
+- **Mois en cours et 12 précédents** : gains et nombre de ventes par mois ; un clic sur un mois l'affiche ;
+- un mois sans vente affiche un simple message à la place des graphiques du mois ;
+- onglet **Installations** : nombre d'installations actuel de chaque plugin avec sa variation sur 7 et 30 jours (dès que l'historique remonte assez loin), et son évolution en escalier (Jeedom n'enregistre une valeur que lorsqu'elle change) ; les 8 premiers plugins sont affichés, les autres s'ajoutent d'un clic sur la légende.
 
-L'onglet des gains est masqué si l'équipement **Finances** est désactivé, ou si aucun plugin publié n'est payant (réglage **Partie financière du panel** de l'équipement Finances pour forcer l'affichage ou le masquage).
+Chaque plugin garde la même couleur dans tous les graphiques des deux onglets. Les axes suivent le thème clair ou sombre de Jeedom, et les boutons (onglets, mois, Actualiser) s'utilisent au clavier.
+
+L'onglet des gains est masqué si l'équipement **Finances** est désactivé, ou si aucun plugin publié n'est payant (réglage **Partie financière du panel** de l'équipement Finances pour forcer l'affichage ou le masquage). Masquée, la partie financière n'est plus du tout envoyée au navigateur.
 
 Les montants sont la part développeur (« Solde dû ») et excluent les **plugins exclus des gains** de l'équipement.
 
