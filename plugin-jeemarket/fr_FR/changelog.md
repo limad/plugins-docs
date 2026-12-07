@@ -11,6 +11,12 @@ pluginId: jeemarket
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 07/12/2026
+
+- **Panel, nouvel onglet Installations** : nombre d'installations de chaque plugin publié et son évolution dans le temps (relevée à chaque actualisation de la liste des plugins)
+- Si aucun de vos plugins publiés n'est payant, l'onglet **Gains** du panel est masqué automatiquement (réglage « Partie financière du panel » sur l'équipement pour forcer l'affichage ou le masquage)
+- Configuration : l'email du compte développeur doit maintenant être une adresse valide (c'est l'email du compte, différent de votre identifiant Market)
+
 # 04/12/2026
 
 - **Assistant IA** : avec le plugin **MCP Server**, un assistant IA peut consulter vos soldes, gains (par période, par jour ou par mois, par plugin), plugins et versements, l'état des services Jeedom, et relancer une actualisation. Aucun identifiant n'est transmis ; voir la section « Assistant IA » de la documentation
