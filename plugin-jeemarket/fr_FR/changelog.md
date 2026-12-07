@@ -23,6 +23,8 @@ pluginId: jeemarket
 - Panel **Statistiques**, lisibilité : axes lisibles en thème sombre, étiquettes de la répartition toujours à côté des barres, moyenne par jour dans la légende, 12 couleurs bien distinctes et **une couleur par plugin, la même dans les onglets Gains et Installations** ; un mois sans vente affiche un message au lieu de graphiques vides
 - Panel **Statistiques**, onglet Installations : courbes en escalier prolongées jusqu'à maintenant (au lieu d'un point isolé par plugin), 8 plugins affichés par défaut, nombre d'installations et variation sur 7 / 30 jours à côté de chaque barre
 - Panel **Statistiques** : onglets, flèches du mois et Actualiser utilisables au clavier ; partie financière masquée = plus aucune donnée financière envoyée au navigateur
+- Panel **Statistiques** : chiffres clés répartis en lignes égales quelle que soit la largeur, nom du plugin n°1 affiché en entier
+- **Panneau mobile** : respecte le réglage « Partie financière du panel » (soldes et gains masqués comme sur le panel desktop), montants au format français (8 684,85 €), gains de chaque plugin nommés (mois, année), tuile « Aujourd'hui » et nombre total de ventes, badges CI seulement quand une CI existe
 - Panel **Statistiques** : un seul choix du mois (le second restait vide), onglet sélectionné bien visible, graphiques à la bonne largeur en changeant d'onglet, onglet Installations de nouveau utilisable sans recharger la page après une mise à jour du plugin
 
 # 04/12/2026
