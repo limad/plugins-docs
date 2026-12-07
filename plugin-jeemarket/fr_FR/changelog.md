@@ -19,6 +19,10 @@ pluginId: jeemarket
 - Configuration : l'email du compte développeur doit maintenant être une adresse valide (c'est l'email du compte, différent de votre identifiant Market)
 - Modale **Market**, test GitHub : chaque branche est de nouveau comparée au Market, par date (le Market ne fournit plus le commit publié). **GitHub repris** ou **non repris** si GitHub a des commits plus récents que la dernière reprise par le Market
 - Infobulles des boutons de la page de l'équipement et du tableau des commandes, qui ne s'affichaient plus
+- Panel **Statistiques**, chiffres justes : un mois terminé est comparé au mois précédent **complet** (il ne l'était que sur le même nombre de jours) ; pour le mois en cours, la comparaison « à date », la moyenne par jour et la projection excluent la journée en cours, encore incomplète. Meilleur jour : ex æquo signalés
+- Panel **Statistiques**, lisibilité : axes lisibles en thème sombre, étiquettes de la répartition toujours à côté des barres, moyenne par jour dans la légende, 12 couleurs bien distinctes et **une couleur par plugin, la même dans les onglets Gains et Installations** ; un mois sans vente affiche un message au lieu de graphiques vides
+- Panel **Statistiques**, onglet Installations : courbes en escalier prolongées jusqu'à maintenant (au lieu d'un point isolé par plugin), 8 plugins affichés par défaut, nombre d'installations et variation sur 7 / 30 jours à côté de chaque barre
+- Panel **Statistiques** : onglets, flèches du mois et Actualiser utilisables au clavier ; partie financière masquée = plus aucune donnée financière envoyée au navigateur
 - Panel **Statistiques** : un seul choix du mois (le second restait vide), onglet sélectionné bien visible, graphiques à la bonne largeur en changeant d'onglet, onglet Installations de nouveau utilisable sans recharger la page après une mise à jour du plugin
 
 # 04/12/2026
