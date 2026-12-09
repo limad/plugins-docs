@@ -9,6 +9,34 @@ pluginId: ModbusMonitor
 
 ## Version en cours de développement
 
+### 09/12/2026
+
+- **Sécurité et fiabilité** : un registre refusé par l'appareil ne fait plus perdre toute la lecture, seule la commande concernée reste sans nouvelle valeur ; une réponse incomplète est rejetée au lieu de donner une valeur fausse ; une commande mal réglée (aucun registre, fonction inconnue) est ignorée avec un message dans le log ; la connexion à la passerelle reste ouverte entre deux lectures.
+- **Nouveautés et corrections** : les textes s'affichent sans caractères parasites et respectent l'inversion des octets ; les entrées tout-ou-rien (fonctions 01 et 02) valent 0 ou 1 ; la lecture des registres d'entrée (fonction 04) fonctionne avec tous les appareils ; le lissage « Aucun » choisi sur un index d'énergie est conservé.
+
+### 07/12/2026
+
+- **Nouveautés et corrections** : traductions mises à jour.
+
+### 05/12/2026
+
+- **Sécurité et fiabilité** : le daemon ne se bloque plus quand la passerelle coupe la connexion (redémarrage, inactivité), il se reconnecte seul ; une passerelle injoignable ne bloque plus la lecture pendant deux minutes ; une coupure passagère de la base de données n'arrête plus le daemon ; moins de requêtes par cycle, les registres voisins étant lus ensemble quel que soit leur format.
+- **Énergie** : consommations arrondies à 0,1 kWh ; l'historique des index garde la valeur maximale au lieu d'une moyenne par heure.
+- **Interface** : une seule table de commandes, titrée avec le nom de l'équipement ; infobulles sur les boutons des commandes et de la barre d'outils ; ligne de résumé retirée, mise en page plus claire.
+
+### 04/12/2026
+
+- **Sécurité et fiabilité** : le daemon de lecture démarre vraiment et repart après un redémarrage de Jeedom ; le cycle de lecture réglé sur l'équipement est respecté (la lecture se faisait sinon toutes les minutes).
+
+### 03/12/2026
+
+- **Énergie** : nouvelle case « Index d'énergie » sur une commande info numérique ; le plugin crée les consommations du jour, de la veille, du mois, du mois précédent et de l'année, calculées à partir de l'index et de son historique, et les supprime quand la case est décochée.
+- **Interface** : table de commandes revue : Afficher, Historiser et Inverser visibles en mode compact, boutons regroupés, réglages Modbus en mode édition.
+
+### 22/11/2026
+
+- **Nouveautés et corrections** : les widgets iso se mettent à jour dès qu'un nouveau pack est publié, sans attendre une nouvelle version du plugin.
+
 ### 16/11/2026
 
 - **Divers** : icône du plugin allégée, le menu Plugins de Jeedom s'affiche plus vite (rendu identique).
