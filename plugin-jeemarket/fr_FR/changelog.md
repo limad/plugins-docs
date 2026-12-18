@@ -11,6 +11,10 @@ pluginId: jeemarket
 >
 >Pour rappel s'il n'y a pas d'information sur la mise à jour, c'est que celle-ci concerne uniquement de la mise à jour de documentation, de traduction ou de texte.
 
+# 18/12/2026
+
+- Équipement **Technique**, Jeedom 4.7 : si votre box est connectée au Market avec **le même compte que le compte développeur** de JeeMarket, la liste de vos plugins est aussi lue par la nouvelle API REST du Market (dates des branches, état publié, installations, téléchargements, notes). Si la page « Mes plugins » ou des fiches deviennent illisibles, ces informations restent à jour par l'API (dépôt GitHub et différence stable/bêta d'avant conservés). Compte de la box différent, Jeedom antérieur à 4.7 ou box refusée par le Market : rien ne change, JeeMarket lit le Market comme avant. Les ventes, versements et boxs ne passent pas par l'API (le Market ne les ouvre pas à la session de la box)
+
 # 07/12/2026
 
 - **Deux équipements** : **JeeMarket Finances** (soldes, versements, gains, alertes, annonce quotidienne) et **JeeMarket Technique** (fiches des plugins, installations par plugin, branches, GitHub, boxs). Chacun se rafraîchit seul : avec des plugins uniquement gratuits, désactivez l'équipement Finances. À la mise à jour, l'équipement existant devient l'équipement Finances sans perte (commandes, historiques, scénarios) et l'équipement Technique est créé, avec les commandes d'installations et leur historique
