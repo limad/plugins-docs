@@ -19,9 +19,17 @@ lang: en_US
 
 ---
 
+## 19/12/2026
+
+- **The AI can manage the whitelist**: an AI connected with an Administrator token can add a device to the whitelist or remove one, like the checkbox in the Whitelist window. It first shows what will change and writes nothing without your confirmation. Each change is backed up and can be undone from the Whitelist window. Refused in read-only mode. Legacy mode: new `whitelist_device` tool; merged mode: `device_control`. Cost: about 180 more tokens per connection for Administrator tokens in legacy mode, 50 in merged mode; unchanged for other roles.
+- **Fixed**: behind a reverse proxy (HTTPS handled by the proxy, or a different web folder), the public address of the MCP server was wrong (`http://` instead of `https://`, extra path), which broke the OAuth connection. It is now built from the Jeedom external access.
+- **Fixed**: on a box where Jeedom is not at the web server root (internal access such as `http://ip/html`), many tools returned a 404 error.
+- **Fixed**: the "Port" field of the configuration was empty after a fresh install; it now shows 8765 by default.
+
 ## 30/11/2026
 
 - **Dev mode for Super-administrator tokens**: new option in the token menu ("Dev mode: all devices"). The token reads, controls and searches all devices, including those outside the whitelist or just created by the AI, without adding them. The whitelist is never modified: other tokens are not affected. Overall views (full state, device list, reports, cameras) stay limited to the whitelist, with no extra token cost. The option is dropped if the token changes role; calls are marked `DEV` in the audit log.
+- **Fixed**: an interaction created by the AI with a plain word as condition ("temperature") never answered: Jeedom expects a regular expression. The word is now converted automatically (`/temperature/`), and an invalid expression is refused with an example.
 
 ## 21/11/2026
 
