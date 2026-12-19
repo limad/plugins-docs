@@ -19,9 +19,17 @@ lang: fr_FR
 
 ---
 
+## 19/12/2026
+
+- **L'IA peut gérer la whitelist** : une IA connectée avec un token Administrateur peut ajouter ou retirer un équipement de la whitelist, comme la case de la fenêtre Whitelist. Elle montre d'abord ce qui va changer et n'écrit rien sans votre confirmation. Chaque changement est sauvegardé et annulable depuis la fenêtre Whitelist. Refusé en lecture seule. Mode legacy : nouvel outil `whitelist_device` ; mode fusionné : `device_control`. Coût : environ 180 tokens de plus par connexion pour les tokens Administrateur en mode legacy, 50 en mode fusionné ; inchangé pour les autres rôles.
+- **Corrigé** : derrière un reverse proxy (HTTPS géré par le proxy, ou dossier web différent), l'adresse publique du serveur MCP était fausse (`http://` au lieu de `https://`, chemin en trop), ce qui cassait la connexion OAuth. Elle est maintenant construite à partir de l'accès externe de Jeedom.
+- **Corrigé** : sur une box où Jeedom n'est pas à la racine du serveur web (accès interne du type `http://ip/html`), de nombreux outils renvoyaient une erreur 404.
+- **Corrigé** : le champ « Port » de la configuration était vide après une installation neuve ; il affiche maintenant 8765 par défaut.
+
 ## 30/11/2026
 
 - **Mode dev pour les tokens Super-administrateur** : nouvelle option dans le menu du token (« Mode dev : tous les équipements »). Le token lit, pilote et recherche tous les équipements, y compris hors whitelist ou tout juste créés par l'IA, sans avoir à les ajouter. La whitelist n'est jamais modifiée : les autres tokens ne sont pas concernés. Les vues d'ensemble (état complet, liste des équipements, rapports, caméras) restent limitées à la whitelist, sans surcoût en tokens. L'option tombe si le token change de rôle ; les appels sont marqués `DEV` dans le journal d'audit. Voir [Mode dev](https://limad.github.io/plugins-docs/plugin-mcp_jeedom#mode-dev-super-administrateur).
+- **Corrigé** : une interaction créée par l'IA avec un simple mot comme condition (« température ») ne répondait jamais : Jeedom attend une expression régulière. Le mot est maintenant converti automatiquement (`/temperature/`), et une expression invalide est refusée avec un exemple.
 
 ## 21/11/2026
 
