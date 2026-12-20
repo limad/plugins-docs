@@ -25,6 +25,13 @@ lang: en_US
 
 - **Models that refuse the temperature setting**: some models (for example the latest OpenAI reasoning models) only accept their default temperature. The chat already adapted, but Vigie alert triage, scenario actions and question templates failed on every call, with recurring errors on the provider's platform. The plugin now retries without this setting and remembers it: no more errors on later calls.
 
+## 07/12/2026
+
+### New features
+
+- **Whitelist from the chat**: ask "add this device to the whitelist" in the panel or the mini-chat, and the assistant prepares the addition to the mcp_jeedom whitelist. A "Confirm / Cancel" card is shown: nothing changes before your click. The request is understood even with a common typo ("whitlist", "withlist").
+- **Mini-chat — open device**: on a device page, the mini-chat knows which device is shown: "add this device" no longer asks "which one?".
+
 ## 04/12/2026
 
 ### New features
