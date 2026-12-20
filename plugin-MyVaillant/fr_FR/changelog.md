@@ -19,6 +19,12 @@ pluginId: MyVaillant
 
 >*Liste non-exhaustive. Les changements mineurs et/ou corrections de bugs ne figurent pas forcément ici.*
 
+### Version 20/12/2026
+
+* **EEBUS (avec le plugin eebus)** : le plugin eebus peut, grâce à MyVaillant, activer EEBUS sur la passerelle et approuver ou retirer Jeedom comme appareil de confiance, sans passer par l'application myVAILLANT ou MiGo Link.
+* **Photovoltaïque** : nouvelles commandes en temps réel (production, soutirage, injection, charge de la batterie, autoconsommation, taux d'autoconsommation et d'autarcie), créées automatiquement sur l'équipement Home quand votre installation remonte ces données.
+* **Corrections** : une zone sans nom reçoit un nom par défaut à sa création ; plus de faux avertissement dans le log après une action réussie.
+
 ### Version 04/12/2026
 
 * **Assistant IA (plugin MCP Server)** : un assistant IA peut consulter les codes défaut, la synthèse par période, le bilan annuel et la tendance du COP, en lecture seule et sans appel au cloud myVAILLANT ; voir la section « Assistant IA » de la configuration.
