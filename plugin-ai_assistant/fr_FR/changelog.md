@@ -20,6 +20,7 @@ lang: fr_FR
 ## Sommaire
 
 - [20/12/2026](#20122026)
+- [07/12/2026](#07122026)
 - [04/12/2026](#04122026)
 - [03/12/2026](#03122026)
 - [01/12/2026](#01122026)
@@ -60,6 +61,13 @@ lang: fr_FR
 ### 🐛 Corrections
 
 - **Modèles qui refusent le réglage de température** : certains modèles (par exemple les derniers modèles OpenAI à raisonnement) n'acceptent que leur température par défaut. Le chat s'adaptait déjà, mais le tri des alertes de Vigie, les actions de scénario et les modèles de questions échouaient à chaque appel, avec des erreurs régulières sur la plateforme du fournisseur. Le plugin réessaie maintenant sans ce réglage et s'en souvient : plus d'erreur aux appels suivants.
+
+## 07/12/2026
+
+### ✨ Nouveautés
+
+- **Liste blanche depuis le chat** : demandez « ajoute cet équipement à la liste blanche » dans le panel ou le mini-chat, et l'assistant prépare l'ajout dans la liste blanche de mcp_jeedom. Une carte « Confirmer / Annuler » s'affiche : rien ne change avant votre clic. La demande est comprise même avec une faute de frappe courante (« whitlist », « withlist »).
+- **Mini-chat — équipement ouvert** : sur la page d'un équipement, le mini-chat sait lequel est affiché : « ajoute cet équipement » ne demande plus « lequel ? ».
 
 ## 04/12/2026
 
