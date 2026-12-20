@@ -19,6 +19,12 @@ lang: en_US
 
 ---
 
+## 20/12/2026
+
+### Fixes
+
+- **Models that refuse the temperature setting**: some models (for example the latest OpenAI reasoning models) only accept their default temperature. The chat already adapted, but Vigie alert triage, scenario actions and question templates failed on every call, with recurring errors on the provider's platform. The plugin now retries without this setting and remembers it: no more errors on later calls.
+
 ## 04/12/2026
 
 ### New features
