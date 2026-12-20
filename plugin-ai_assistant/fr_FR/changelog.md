@@ -19,6 +19,7 @@ lang: fr_FR
 
 ## Sommaire
 
+- [20/12/2026](#20122026)
 - [04/12/2026](#04122026)
 - [03/12/2026](#03122026)
 - [01/12/2026](#01122026)
@@ -53,6 +54,12 @@ lang: fr_FR
 - [20/03/2026](#20032026)
 - [31/12/2025](#31122025)
 - [21/12/2025](#21122025)
+
+## 20/12/2026
+
+### 🐛 Corrections
+
+- **Modèles qui refusent le réglage de température** : certains modèles (par exemple les derniers modèles OpenAI à raisonnement) n'acceptent que leur température par défaut. Le chat s'adaptait déjà, mais le tri des alertes de Vigie, les actions de scénario et les modèles de questions échouaient à chaque appel, avec des erreurs régulières sur la plateforme du fournisseur. Le plugin réessaie maintenant sans ce réglage et s'en souvient : plus d'erreur aux appels suivants.
 
 ## 04/12/2026
 
