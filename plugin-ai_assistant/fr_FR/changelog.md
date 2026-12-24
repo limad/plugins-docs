@@ -19,6 +19,7 @@ lang: fr_FR
 
 ## Sommaire
 
+- [24/12/2026](#24122026)
 - [20/12/2026](#20122026)
 - [07/12/2026](#07122026)
 - [04/12/2026](#04122026)
@@ -55,6 +56,15 @@ lang: fr_FR
 - [20/03/2026](#20032026)
 - [31/12/2025](#31122025)
 - [21/12/2025](#21122025)
+
+## 24/12/2026
+
+### 🐛 Corrections
+
+- **Claude — erreur 400 dès la 2e question** : avec l'assistant Jeedom et un modèle Claude récent (Haiku 5.5 par exemple), la conversation pouvait se bloquer sur « HTTP 400 » à partir de la deuxième question. Les conversations déjà bloquées repartent sans avoir à les effacer. Une demande comme « qu'est-ce qui est planifié ? » pouvait provoquer la même erreur.
+- **Claude — erreurs plus claires** : quand Claude refuse une demande, le motif s'affiche avec le code d'erreur.
+- **Whitelist — valeurs des capteurs absentes** : sans le plugin mcp_jeedom et en mode strict, l'assistant voyait un équipement coché mais pas ses valeurs, et rien ne permettait de les autoriser. Cocher l'équipement suffit désormais.
+- **Coût affiché** : l'estimation utilise le tarif du modèle choisi, et non plus un tarif unique par fournisseur (le coût de Claude Haiku 5.5 était environ 30 fois trop élevé). Un tarif saisi à la main reste prioritaire. Les coûts déjà enregistrés ne sont pas recalculés.
 
 ## 20/12/2026
 

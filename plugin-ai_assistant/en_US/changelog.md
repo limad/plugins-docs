@@ -19,6 +19,15 @@ lang: en_US
 
 ---
 
+## 24/12/2026
+
+### Fixes
+
+- **Claude — error 400 from the 2nd question**: with the Jeedom assistant and a recent Claude model (Haiku 5.5 for example), the conversation could get stuck on "HTTP 400" from the second question on. Conversations already stuck work again without clearing them. A request such as "what is scheduled?" could cause the same error.
+- **Claude — clearer errors**: when Claude refuses a request, the reason is shown with the error code.
+- **Whitelist — missing sensor values**: without the mcp_jeedom plugin and in strict mode, the assistant saw a checked device but not its values, and there was no way to allow them. Checking the device is now enough.
+- **Displayed cost**: the estimate uses the price of the chosen model instead of a single price per provider (the cost of Claude Haiku 5.5 was about 30 times too high). A price entered by hand still takes priority. Costs already recorded are not recalculated.
+
 ## 20/12/2026
 
 ### Fixes
