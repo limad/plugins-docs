@@ -19,6 +19,7 @@ lang: fr_FR
 
 ## Sommaire
 
+- [27/12/2026](#27122026)
 - [24/12/2026](#24122026)
 - [20/12/2026](#20122026)
 - [07/12/2026](#07122026)
@@ -56,6 +57,12 @@ lang: fr_FR
 - [20/03/2026](#20032026)
 - [31/12/2025](#31122025)
 - [21/12/2025](#21122025)
+
+## 27/12/2026
+
+### 🐛 Corrections
+
+- **Claude — réponses oubliées** : quand une réponse n'était pas affichée au fil de l'eau, Claude ne se souvenait pas des réponses qu'il avait données en consultant la maison, par exemple une température qu'il venait de lire. Ces échanges disparaissaient aussi de la mémoire de la conversation. Il les retrouve maintenant. Les échanges déjà perdus ne peuvent pas être récupérés.
 
 ## 24/12/2026
 

@@ -19,6 +19,12 @@ lang: en_US
 
 ---
 
+## 27/12/2026
+
+### Fixes
+
+- **Claude — forgotten answers**: when an answer was not displayed as it was being written, Claude did not remember the answers it had given by checking the home, for example a temperature it had just read. These exchanges were also removed from the conversation's memory. Claude now remembers them. Exchanges already lost cannot be recovered.
+
 ## 24/12/2026
 
 ### Fixes
