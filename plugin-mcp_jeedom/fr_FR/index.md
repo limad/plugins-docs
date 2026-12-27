@@ -240,13 +240,13 @@ Si vos commandes n'ont pas de type générique, l'assistant de whitelist peut en
 Un autre plugin Jeedom peut exposer ses propres outils MCP **sans modifier `mcp_jeedom`**, en déposant deux fichiers :
 
 ```
-plugins/{votre_plugin}/resources/mcp_extension/mcp_tools.json    ← définitions (schémas)
-plugins/{votre_plugin}/resources/mcp_extension/McpExtension.php  ← exécution
+plugins/{votre_plugin}/plugin_info/mcp_extension/mcp_tools.json    ← définitions (schémas)
+plugins/{votre_plugin}/plugin_info/mcp_extension/McpExtension.php  ← exécution
 ```
 
 Ses outils apparaissent avec le préfixe `ext__{votre_plugin}__{nom_outil}` (par exemple `ext__alexaapiv2__speak`).
 
-Le guide développeur est dans `plugins/mcp_jeedom/resources/mcp_extension/EXTENSION_GUIDE.md`.
+Format des fichiers, droits, exemple PHP et tests : voir le [guide développeur](extensions.md).
 
 ---
 
