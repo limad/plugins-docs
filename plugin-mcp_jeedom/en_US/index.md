@@ -305,7 +305,7 @@ Since version 18/04/2026, other Jeedom plugins can expose their own MCP tools wi
 
 ## How it works
 
-A plugin wanting to expose tools simply deposits two files in its own directory:
+A plugin wanting to expose tools simply deposits two files in its own `plugin_info/mcp_extension/` folder:
 
 1. **`mcp_tools.json`** — declarative description of the tools (name, parameters, descriptions).
 2. **`McpExtension.php`** — PHP handler executing the tools when the AI calls them.
@@ -313,6 +313,8 @@ A plugin wanting to expose tools simply deposits two files in its own directory:
 The tools then appear automatically in the MCP server with the prefix `ext__{plugin}__{tool}`.
 
 Example: a weather plugin exposes `ext__meteo__get_forecast` — the AI can call it directly without any configuration.
+
+File format, permissions, PHP example and testing: see the [developer guide](../fr_FR/extensions.md) (in French).
 
 ---
 
