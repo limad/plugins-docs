@@ -19,6 +19,9 @@ lang: fr_FR
 
 ## Sommaire
 
+- [02/01/2027](#02012027)
+- [01/01/2027](#01012027)
+- [31/12/2026](#31122026)
 - [27/12/2026](#27122026)
 - [24/12/2026](#24122026)
 - [20/12/2026](#20122026)
@@ -57,6 +60,44 @@ lang: fr_FR
 - [20/03/2026](#20032026)
 - [31/12/2025](#31122025)
 - [21/12/2025](#21122025)
+
+## 02/01/2027
+
+### ✨ Nouveautés
+
+- **Plugin traduit en entier** : anglais, allemand, espagnol, italien et portugais. Toute l'interface suit la langue de Jeedom : configuration, équipements, panel, mini-chat, application mobile, alertes de Vigie et messages d'erreur.
+- **Réponses de l'IA** : le résumé quotidien, les diagnostics, l'analyse d'une pièce jointe et les alertes de Vigie relues par une IA sont rédigés dans la langue de Jeedom.
+- **Mode conversation** : « oui » et « non » sont aussi compris en allemand, en espagnol, en italien et en portugais.
+- **Noms des commandes** : si Jeedom n'est pas en français, les commandes d'un équipement existant prennent leur nom traduit à sa prochaine sauvegarde. Les scénarios ne sont pas touchés.
+
+Les actions simples sans IA (« allume le salon ») ne comprennent toujours que le français.
+
+### 🐛 Corrections
+
+- **Traductions fausses** : plusieurs textes courants étaient mal traduits, surtout en allemand, en espagnol et en italien (« Allumé », « Adresse », « Actif »…).
+
+## 01/01/2027
+
+### ✨ Nouveautés
+
+- **Vigie — alertes de sécurité sur le téléphone** : un nouvel administrateur, un compte promu administrateur ou une double authentification retirée déclenche une notification immédiate, même pendant les heures calmes. Un administrateur réactivé, un appareil mémorisé depuis une adresse jamais vue ou un nouveau port ouvert la déclenche aussi, mais après les heures calmes. Il faut cocher la source « Sécurité » et le canal « Notification mobile » dans l'onglet Vigie.
+- **Vigie — redémarrages oubliés** : Vigie signale une box qui n'a pas redémarré après une mise à jour du système, ou Apache qui utilise encore l'ancienne version de PHP. L'alerte se referme seule une fois le redémarrage fait.
+- **Vigie — « Tester les alertes »** : ce bouton de l'onglet Vigie envoie un message sur chaque canal coché et affiche le résultat de chacun.
+- **Vigie — notifications mobiles en panne** : si ce canal est coché mais désactivé, sans appareil abonné ou refusé, Vigie l'affiche dans l'onglet et vous prévient par un autre canal, une fois par jour au plus.
+- **Vigie — plugin secposture** : s'il est installé, Vigie signale les nouveaux problèmes critiques de son dernier audit et la hausse du nombre de fichiers modifiés. Elle se tait si secposture vous prévient déjà lui-même.
+
+### 🐛 Corrections
+
+- **Application mobile — alerte touchée** : toucher une notification de Vigie ouvre maintenant l'alerte, avec son détail et ses boutons. Avant, seul un texte s'affichait, et un message en cours d'écriture était perdu.
+- **Application mobile — notifications vides** : après une mise à jour de l'application, les notifications arrivaient sans contenu jusqu'à sa réouverture.
+- **Vigie — texte coupé** : le détail d'une alerte s'affiche en entier, avec le conseil sur ce qu'il faut faire.
+- **Vigie — relecture par IA** : elle ne peut plus écarter une alerte de sécurité.
+
+## 31/12/2026
+
+### 🔧 Divers
+
+- **Vigie — objectifs moins coûteux** : à chaque réveil, l'IA ne reçoit que les outils utiles au suivi. Environ un tiers de tokens en moins et un coût réduit d'environ 10 %, avec les mêmes constats.
 
 ## 27/12/2026
 

@@ -19,6 +19,44 @@ lang: en_US
 
 ---
 
+## 02/01/2027
+
+### New features
+
+- **Fully translated plugin**: English, German, Spanish, Italian and Portuguese. The whole interface follows the Jeedom language: configuration, devices, panel, mini-chat, mobile app, Vigie alerts and error messages.
+- **AI answers**: the daily summary, diagnostics, the analysis of an attachment and Vigie alerts reviewed by an AI are written in the Jeedom language.
+- **Conversation mode**: "yes" and "no" are also understood in German, Spanish, Italian and Portuguese.
+- **Command names**: if Jeedom is not in French, the commands of an existing device take their translated name the next time it is saved. Scenarios are not affected.
+
+Simple actions without AI ("allume le salon") still only understand French.
+
+### Fixes
+
+- **Wrong translations**: several common texts were badly translated, mostly in German, Spanish and Italian ("On", "Address", "Active"…).
+
+## 01/01/2027
+
+### New features
+
+- **Vigie — security alerts on your phone**: a new administrator, an account promoted to administrator or two-factor authentication being removed triggers an immediate notification, even during quiet hours. A re-enabled administrator, a device remembered from an address never seen before or a new open port triggers one too, but after quiet hours. The "Security" source and the "Mobile notification" channel must be checked in the Vigie tab.
+- **Vigie — forgotten restarts**: Vigie reports a box that has not been restarted after a system update, or Apache still using the old PHP version. The alert closes by itself once the restart is done.
+- **Vigie — "Test alerts"**: this button in the Vigie tab sends a message on each checked channel and shows the result of each one.
+- **Vigie — broken mobile notifications**: if this channel is checked but disabled, without any subscribed device or refused, Vigie shows it in the tab and warns you through another channel, once a day at most.
+- **Vigie — secposture plugin**: if it is installed, Vigie reports the new critical problems of its latest audit and any increase in the number of modified files. Vigie stays silent if secposture already notifies you itself.
+
+### Fixes
+
+- **Mobile app — tapped alert**: tapping a Vigie notification now opens the alert, with its details and buttons. Before, only a text was shown, and a message being written was lost.
+- **Mobile app — empty notifications**: after an update of the app, notifications arrived without content until it was reopened.
+- **Vigie — truncated text**: the details of an alert are shown in full, with the advice on what to do.
+- **Vigie — AI review**: it can no longer drop a security alert.
+
+## 31/12/2026
+
+### Cost optimization
+
+- **Vigie — cheaper goals**: on each wake, the AI only receives the tools useful for the follow-up. About a third fewer tokens and a cost about 10% lower, with the same findings.
+
 ## 27/12/2026
 
 ### Fixes
