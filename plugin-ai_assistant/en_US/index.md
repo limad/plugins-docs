@@ -54,7 +54,7 @@ A generic AI client does steps 7 and 10 only.
 - **3 modes**: pure chat (`provider`), native Jeedom assistant (`jeeAssist`), MCP agent (`mcp_client` — jeedom or third-party such as Home Assistant).
 - **Real security**: read/write/execute ACL, destructive actions denied by default, confirmation of sensitive actions, real-time preview, full audit.
 - **Automatable**: triggerable from scenarios, voice interactions, events, cron.
-- **Proactive (Vigie)**: the plugin watches the box and alerts you without calling an AI model; disabled at install, enabled source by source.
+- **Proactive (Vigie)**: the plugin watches the box (failures, updates, security…) and alerts you without calling an AI model; disabled at install, enabled source by source.
 - **Cost-efficient**: `tools/list` cache + prompt caching, tool selection, tool-less mode, filtered home context, history compression, user memory.
 - **Local & multimodal**: hosted on your Jeedom, image (camera) and document analysis, desktop / mobile / PWA access.
 
@@ -409,43 +409,106 @@ Mechanisms:
 
 # Vigie — proactive monitoring
 
-Until now, ai_assistant is **reactive**: you ask, it answers. **Vigie** adds a **proactive** layer: the plugin watches the box, filters what it sees and only disturbs you when it is worth it — **without calling an AI model** to detect or filter.
+Until now, ai_assistant is **reactive**: you ask, it answers. **Vigie** adds a **proactive** layer: the plugin watches the box, filters what it sees and only disturbs you when it is worth it.
 
 ## At a glance
 
-- **Six deterministic probes**: message center, system health, unstable daemons, drift (batteries, disk…), log files, viewed page.
-- **Strict opt-in**: everything is disabled at install; each source is enabled separately. The trigger kill-switch also stops Vigie.
-- **Zero cost by default**: an AI review is optional, and it can only soften or reword an alert, never invent one.
-- **Action buttons** (optional, administrators): restart a daemon, mute a pattern — re-validated server-side (alert, whitelist, Jeedom rights).
+- **Nine monitoring sources** to choose from: messages, health, daemons, updates, security, predictable failures, correlations, logs, viewed page.
+- **Disabled at install**: you enable Vigie, then each source separately. The emergency stop button for triggers also stops Vigie.
+- **Free by default**: monitoring and filtering never call an AI. Only alert review, alert analysis and goals, all optional, use one.
+- **Nothing runs without your click.**
 
 ## How it works
 
-1. **Probes collect** what Jeedom already knows about itself (message center, `jeedom::health()`), every 15 minutes.
-2. **The gate filters**: normalized signature, occurrence threshold, no repeat within 24 h, per-plugin and global quotas, quiet hours (10 pm–7 am, alerts are released on wake-up).
-3. **Optional AI review** can drop an alert, lower its severity or reword it — never the opposite. If the model is unreachable, the alert goes out anyway.
-4. **The notification** lands in the Jeedom bar badge, sometimes with one or two action buttons.
+1. **Vigie checks the sources** every 15 minutes.
+2. **It filters**: the same alert is not repeated within 24 h, the number of alerts per hour is limited, and quiet hours (10 pm – 7 am by default) keep alerts for the morning.
+3. **It warns you** through the chosen channels, sometimes with one or two buttons.
+4. **The alert closes by itself** when the cause is gone, if Vigie can check it.
 
-## The six probes
+For security, the first pass is the reference: what already exists on the box does not trigger an alert.
 
-| Probe | What it watches |
+## What Vigie monitors
+
+| Source | What it watches |
 |---|---|
-| **Messages** | Every plugin's errors, already deduplicated by the core |
-| **Health** | `jeedom::health()`: memory, swap, disk, load, disk errors, database |
-| **Daemons** | Repeated daemon restarts (the core already restarts them; Vigie only flags recurrence) |
-| **Drift** | Trend of batteries and tracked commands: alert *before* the failure |
-| **Logs** *(disabled by default)* | Incremental reading of log files |
-| **Viewed page** | A page identifier pushed by the browser, never screen content |
+| **Message center** | The errors of every plugin, already grouped by Jeedom. The most useful source |
+| **System health** | Memory, swap, disk, load, database (Jeedom Health page). Alert after two failed checks in a row |
+| **Unstable daemons** | A daemon restarted 3 times in 24 h, or stopped without Jeedom being able to restart it |
+| **System updates** | Pending packages, security fixes, forgotten restart of the box or of Apache. Vigie installs nothing |
+| **Security** | Failed Jeedom logins, banned addresses, new administrator, two-factor authentication removed, new remembered device, new port open on the network |
+| **Predictable failures** | Batteries and measurements of your choice whose trend points to a failure within 7 days |
+| **Hardware correlations** | Inconsistencies between a device and a sensor you link together (ventilation at full speed, window open) |
+| **Log files** | The warnings and errors in the logs. Chattier, and partly a duplicate of the message center |
+| **Viewed page** | The page you are on when you ask the assistant a question. Only its name is sent, never its content |
 
-## Security and privacy
+**With the secposture plugin**: the "Security" source also reports the new critical problems of its latest audit and any increase in the number of modified files. Vigie never starts an audit, and stays silent if secposture already notifies you itself.
 
-- **Disabled at install**, opt-in per source.
-- **Alerts reserved for administrators** by default, server-side filtering.
-- **Secrets masked before storage**: API keys, tokens, passwords, e-mails, public IPs.
-- **Nothing leaves the box** without AI review; with a local model (Ollama), everything stays local.
+## Receiving alerts
+
+Three channels, to check in "Where to send alerts": the Jeedom navbar badge, the message center and the mobile notification.
+
+The phone only receives what matters most:
+
+| Event | On the phone | During quiet hours |
+|---|---|---|
+| Emergency | yes | right away |
+| New administrator, account promoted to administrator, two-factor authentication removed | yes | right away |
+| Re-enabled administrator, new device from an address never seen before, new open port | yes | at the end of quiet hours |
+| New device from a known address, failed logins, banned addresses | no | — |
+| Other alerts | no | — |
+
+"Right away" means at the next check, within 15 minutes.
+
+**To receive alerts on your phone:**
+
+1. Enable notifications for the [mobile app](#3-pwa-installable-app--push-notifications) and subscribe your phone.
+2. In the **Vigie** tab, check the "Security" source and the "Mobile notification" channel.
+3. Keep "Navbar badge" checked: tapping the notification then opens the alert in the app, with its details and buttons.
+4. Click **Test alerts**: a message is sent on each checked channel, and the result of each one is shown. Check that it does appear on the phone.
+
+If mobile notifications stop working, the tab says so and Vigie warns you through another channel, once a day at most.
+
+## Options that use an AI
+
+All of them are disabled by default. They use tokens, except with a local model such as Ollama.
+
+- **Review alerts**: the AI can drop an alert, lower its importance or reword it, never add one or make one worse. Security alerts are not submitted to it. If it is unreachable, the alert goes out anyway.
+- **Analyze an alert**: adds an "Analyze (AI)" button. An MCP client then looks at the box read-only and suggests a likely cause. Administrators only.
+- **Goals**: you hand over a long-running follow-up ("watch the house while I'm on holiday"). The AI wakes up at regular intervals or on an alert, looks at the house read-only, keeps a notebook and only writes to you when there is something new. A daily wake-up cap is shared between goals.
+- **Action proposals**: a goal can propose a command or a scenario from the whitelist. Nothing runs without your click and your confirmation.
 
 ## Settings
 
-**Vigie** tab in the plugin configuration. The **Simulate a pass** button really collects and filters but sends nothing and uses no quota: the way to tune thresholds without triggering anything. **Start over** clears history, cooldowns and quotas.
+**Vigie** tab in the plugin configuration.
+
+| Setting | Default | Effect |
+|---|---|---|
+| Enable Vigie | no | The other settings then appear |
+| What Vigie monitors | no source | One checkbox per source |
+| Where to send alerts | navbar badge | Badge, message center, mobile notification |
+| Who sees the alerts | administrators only | Can be opened to all authorized users |
+| Quiet hours | 10 pm – 7 am | Alerts wait for the morning, except the most urgent ones |
+| Action buttons | no | For example "Restart the daemon", administrators only |
+| Advanced settings | — | Delay before repeating (24 h), alerts per hour (4), reviews (40) and analyses (5) per day |
+
+- **Simulate a pass**: really checks and filters, but sends nothing. This is the way to tune Vigie safely.
+- **Start over**: clears history, cooldowns and quotas.
+- **Muted patterns**: what you asked not to see again, with "Do not report this again" or by acknowledging a message. Every choice can be undone.
+
+Alerts are shown in the Jeedom language: French, English, German, Spanish, Italian or Portuguese.
+
+## Privacy
+
+- **Nothing leaves the box** as long as the AI options are disabled or use a local model, except mobile notifications, which go through your browser's service (Google, Mozilla or Apple).
+- **Secrets are masked** in alerts: API keys, tokens, passwords, e-mails and public IP addresses.
+- **Rights are checked on every click** on a button: whitelist and Jeedom rights of the user.
+
+## Limits
+
+- **Vigie is not a heartbeat.** It relies on Jeedom's scheduled tasks: if they are stopped, or if the box is off or compromised, it is silent. To be warned of that silence you need an external service, for example the heartbeat of the secposture plugin.
+- **Vigie does not check system files** and does not read Apache logs: secposture does.
+
+> Security alerts on the phone, forgotten restarts, "Test alerts", the link with secposture and translated alerts are available from the 02/01/2027 version on.
 
 ---
 
