@@ -54,7 +54,7 @@ Un client IA générique fait les étapes 7 et 10 seulement.
 - **3 modes** : chat pur (`provider`), assistant Jeedom natif (`jeeAssist`), agent MCP (`mcp_client` — jeedom ou tiers comme Home Assistant).
 - **Sécurité réelle** : ACL read/write/execute, refus des actions destructives par défaut, confirmation des actions sensibles, aperçu temps réel, audit complet.
 - **Automatisable** : déclenchable depuis scénarios, interactions vocales, événements, cron.
-- **Proactif (Vigie)** : le plugin observe la box et vous alerte sans appeler de modèle d'IA ; désactivé à l'installation, active source par source.
+- **Proactif (Vigie)** : le plugin surveille la box (pannes, mises à jour, sécurité…) et vous alerte sans appeler de modèle d'IA ; désactivé à l'installation, activé source par source.
 - **Économe** : cache `tools/list` + cache de prompt, sélection d'outils, mode sans-outils, contexte domotique filtre, compression d'historique, mémoire utilisateur.
 - **Local & multimodal** : hébergé sur votre Jeedom, analyse d'images (caméras) et documents, accès desktop / mobile / PWA.
 
@@ -494,43 +494,106 @@ Mécanismes :
 
 # Vigie — surveillance proactive
 
-Jusqu'ici, ai_assistant est **réactif** : vous posez une question, il répond. **Vigie** ajoute une couche **proactive** : le plugin observe la box, filtre ce qu'il voit et ne vous dérange que si cela en vaut la peine — **sans appeler de modèle d'IA** pour détecter ou filtrer.
+Jusqu'ici, ai_assistant est **réactif** : vous posez une question, il répond. **Vigie** ajoute une couche **proactive** : le plugin observe la box, filtre ce qu'il voit et ne vous dérange que si cela en vaut la peine.
 
 ## En bref
 
-- **Six sondes déterministes** : centre de messages, santé du système, démons instables, dérive (batteries, disque…), fichiers de journaux, page consultée.
-- **Opt-in strict** : tout est désactivé à l'installation ; chaque source s'active séparément. Le kill-switch des déclencheurs coupe aussi Vigie.
-- **Cout nul par défaut** : une relecture par IA est possible en option, mais elle ne peut qu'atténuer ou reformuler une alerte, jamais en inventer.
-- **Boutons d'action** (option, administrateurs) : relancer un démon, mettre un motif en sourdine — revalidés côté serveur (alerte, liste blanche, droits Jeedom).
+- **Neuf sources de surveillance**, au choix : messages, santé, démons, mises à jour, sécurité, pannes prévisibles, corrélations, journaux, page consultée.
+- **Désactivé à l'installation** : vous activez Vigie, puis chaque source séparément. Le bouton d'arrêt d'urgence des déclencheurs coupe aussi Vigie.
+- **Gratuit par défaut** : surveiller et filtrer n'appelle aucune IA. Seuls la relecture des alertes, leur analyse et les objectifs, tous facultatifs, en utilisent une.
+- **Rien ne s'exécute sans votre clic.**
 
-## Comment ca marche
+## Comment ça marche
 
-1. **Les sondes collectent** ce que Jeedom sait déjà dire de lui-même (centre de messages, `jeedom::health()`), toutes les 15 minutes.
-2. **La porte filtre** : signature normalisée, seuil d'occurrences, pas de répétition avant 24 h, quota par plugin et global, heures calmes (22h–07h, les alertes sont restituées au réveil).
-3. **La relecture par IA (optionnelle)** peut retirer une alerte, en baisser la sévérité ou la reformuler — jamais l'inverse. Si le modèle est injoignable, l'alerte part quand même.
-4. **La notification** arrive dans la pastille de la barre Jeedom, avec parfois un ou deux boutons d'action.
+1. **Vigie relève les sources** toutes les 15 minutes.
+2. **Elle filtre** : une même alerte n'est pas répétée avant 24 h, le nombre d'alertes par heure est limité, et les heures calmes (22 h – 7 h par défaut) gardent les alertes pour le matin.
+3. **Elle vous prévient** par les canaux choisis, avec parfois un ou deux boutons.
+4. **L'alerte se referme seule** quand la cause disparaît, si Vigie peut le vérifier.
 
-## Les six sondes
+La première passe sert de référence pour la sécurité : ce qui existe déjà sur la box ne déclenche pas d'alerte.
 
-| Sonde | Ce qu'elle regarde |
+## Ce que Vigie surveille
+
+| Source | Ce qu'elle regarde |
 |---|---|
-| **Messages** | Les erreurs de tous les plugins, déjà dédoublonnées par le core |
-| **Santé** | `jeedom::health()` : mémoire, swap, disque, charge, erreurs disque, base de données |
-| **Démons** | Redémarrages répétés d'un démon (le core relance déjà seul, Vigie ne signale que la récidive) |
-| **Dérive** | Tendance des batteries et des commandes suivies : alerte *avant* la panne |
-| **Journaux** *(désactivée par défaut)* | Lecture incrémentale des fichiers de log |
-| **Page consultée** | Un identifiant de page pousse par le navigateur, jamais de contenu d'écran |
+| **Centre de messages** | Les erreurs de tous les plugins, déjà regroupées par Jeedom. La source la plus utile |
+| **Santé du système** | Mémoire, swap, disque, charge, base de données (page Santé de Jeedom). Alerte après deux contrôles ratés de suite |
+| **Démons instables** | Un démon relancé 3 fois en 24 h, ou arrêté sans que Jeedom puisse le relancer |
+| **Mises à jour du système** | Paquets en attente, correctifs de sécurité, redémarrage oublié de la box ou d'Apache. Vigie n'installe rien |
+| **Sécurité** | Connexions Jeedom ratées, adresses bannies, nouvel administrateur, double authentification retirée, nouvel appareil mémorisé, nouveau port ouvert sur le réseau |
+| **Pannes prévisibles** | Batteries et mesures de votre choix dont la tendance annonce une panne dans les 7 jours |
+| **Corrélations matérielles** | Incohérences entre un appareil et un capteur que vous associez (ventilation à fond, fenêtre ouverte) |
+| **Fichiers de journaux** | Les avertissements et les erreurs des journaux. Plus bavard, et en partie en double avec le centre de messages |
+| **Page consultée** | La page où vous êtes quand vous posez une question à l'assistant. Seul son nom est transmis, jamais son contenu |
 
-## Sécurité et confidentialité
+**Avec le plugin secposture** : la source « Sécurité » signale aussi les nouveaux problèmes critiques de son dernier audit et la hausse du nombre de fichiers modifiés. Vigie ne lance pas d'audit, et se tait si secposture vous prévient déjà lui-même.
 
-- **Désactivé à l'installation**, opt-in par source.
-- **Alertes réservées aux administrateurs** par défaut, filtrage côté serveur.
-- **Secrets masqués avant stockage** : clés d'API, jetons, mots de passe, e-mails, IP publiques.
-- **Rien ne sort de la box** sans relecture par IA ; avec un modèle local (Ollama), tout reste local.
+## Recevoir les alertes
+
+Trois canaux, à cocher dans « Où envoyer les alertes » : la pastille de la barre Jeedom, le centre de messages et la notification mobile.
+
+Le téléphone ne reçoit que l'essentiel :
+
+| Événement | Sur le téléphone | Pendant les heures calmes |
+|---|---|---|
+| Urgence | oui | tout de suite |
+| Nouvel administrateur, compte promu administrateur, double authentification retirée | oui | tout de suite |
+| Administrateur réactivé, nouvel appareil depuis une adresse jamais vue, nouveau port ouvert | oui | à la fin des heures calmes |
+| Nouvel appareil depuis une adresse connue, connexions ratées, adresses bannies | non | — |
+| Autres alertes | non | — |
+
+« Tout de suite » veut dire au prochain relevé, 15 minutes au plus.
+
+**Pour recevoir les alertes sur le téléphone :**
+
+1. Activez les notifications de l'[application mobile](#3-pwa-application-installable--notifications-push) et abonnez votre téléphone.
+2. Dans l'onglet **Vigie**, cochez la source « Sécurité » et le canal « Notification mobile ».
+3. Gardez « Pastille de la barre » cochée : toucher la notification ouvre alors l'alerte dans l'application, avec son détail et ses boutons.
+4. Cliquez sur **Tester les alertes** : un message part sur chaque canal coché, et le résultat de chacun s'affiche. Vérifiez qu'il apparaît bien sur le téléphone.
+
+Si les notifications mobiles cessent de fonctionner, l'onglet l'indique et Vigie vous prévient par un autre canal, une fois par jour au plus.
+
+## Options qui utilisent une IA
+
+Toutes sont désactivées par défaut. Elles consomment des tokens, sauf avec un modèle local comme Ollama.
+
+- **Relire les alertes** : l'IA peut retirer une alerte, en réduire l'importance ou la reformuler, jamais en ajouter ni en aggraver une. Les alertes de sécurité ne lui sont pas soumises. Si elle est injoignable, l'alerte part quand même.
+- **Analyser une alerte** : ajoute un bouton « Analyser (IA) ». Un client MCP consulte alors la box en lecture seule et propose une cause probable. Réservé aux administrateurs.
+- **Objectifs** : vous confiez un suivi dans la durée (« surveille la maison pendant mes vacances »). L'IA se réveille à intervalle régulier ou sur une alerte, consulte la maison en lecture seule, tient un carnet et ne vous écrit que si elle a du nouveau. Un plafond de réveils par jour est partagé entre les objectifs.
+- **Propositions d'action** : un objectif peut proposer une commande ou un scénario de la liste blanche. Rien ne part sans votre clic et votre confirmation.
 
 ## Réglages
 
-Onglet **Vigie** de la configuration du plugin. Le bouton **Simuler une passe** collecte et filtre réellement mais n'envoie rien et ne consomme aucun quota : c'est la façon de régler les seuils sans rien déclencher. **Repartir de zéro** efface l'historique, les temporisations et les quotas.
+Onglet **Vigie** de la configuration du plugin.
+
+| Réglage | Par défaut | Effet |
+|---|---|---|
+| Activer Vigie | non | Les autres réglages apparaissent ensuite |
+| Ce que Vigie surveille | aucune source | Une case par source |
+| Où envoyer les alertes | pastille de la barre | Pastille, centre de messages, notification mobile |
+| Qui voit les alertes | administrateurs seulement | Peut s'ouvrir à tous les utilisateurs autorisés |
+| Heures calmes | 22 h – 7 h | Les alertes attendent le matin, sauf les plus urgentes |
+| Boutons d'action | non | Par exemple « Relancer le démon », réservé aux administrateurs |
+| Réglages avancés | — | Délai avant répétition (24 h), alertes par heure (4), relectures (40) et analyses (5) par jour |
+
+- **Simuler une passe** : relève et filtre pour de vrai, mais n'envoie rien. C'est le moyen de régler Vigie sans risque.
+- **Repartir de zéro** : efface l'historique, les temporisations et les quotas.
+- **Motifs mis en sourdine** : ce que vous avez demandé à ne plus voir, avec « Ne plus me signaler ceci » ou en acquittant un message. Chaque choix est réversible.
+
+Les alertes s'affichent dans la langue de Jeedom : français, anglais, allemand, espagnol, italien ou portugais.
+
+## Confidentialité
+
+- **Rien ne sort de la box** tant que les options avec IA sont désactivées ou utilisent un modèle local, hormis les notifications mobiles, qui passent par le service de votre navigateur (Google, Mozilla ou Apple).
+- **Secrets masqués** dans les alertes : clés d'API, jetons, mots de passe, e-mails et adresses IP publiques.
+- **Droits vérifiés à chaque clic** sur un bouton : liste blanche et droits Jeedom de l'utilisateur.
+
+## Limites
+
+- **Vigie n'est pas un signal de vie.** Elle dépend des tâches planifiées de Jeedom : si elles sont arrêtées, ou si la box est éteinte ou compromise, elle est muette. Pour être prévenu de ce silence, il faut un service extérieur, par exemple le signal de vie du plugin secposture.
+- **Vigie ne contrôle pas les fichiers du système** et ne lit pas les journaux d'Apache : secposture s'en charge.
+
+> Les alertes de sécurité sur le téléphone, les redémarrages oubliés, « Tester les alertes », le lien avec secposture et les alertes traduites sont disponibles à partir de la version du 02/01/2027.
 
 ---
 

@@ -115,7 +115,7 @@ To understand an error, open the **ai_assistant** log (Analysis → Logs) and at
 Once step 2 works, explore at your own pace:
 
 - **Mobile app (PWA)**: the panel on your phone, with notifications.
-- **Vigie**: an agent that watches the home and warns you (low batteries, silent devices…).
+- **[Vigie](index.md#vigie--proactive-monitoring)**: an agent that watches the box and warns you (failures, low batteries, updates, security…).
 - **Quick commands**: "turn on the living room light" run without calling the AI (free and instant).
 - **Conversation mode**: talk to the assistant and hear it answer.
 

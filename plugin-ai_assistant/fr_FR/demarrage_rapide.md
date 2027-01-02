@@ -115,7 +115,7 @@ Pour comprendre une erreur, ouvrez le log **ai_assistant** (Analyse → Logs) et
 Une fois l'étape 2 en place, explorez à votre rythme :
 
 - **Application mobile (PWA)** : le panel sur votre téléphone, avec notifications.
-- **Vigie** : un agent qui surveille la maison et vous prévient (piles faibles, équipements muets…).
+- **[Vigie](index.md#vigie--surveillance-proactive)** : un agent qui surveille la box et vous prévient (pannes, piles faibles, mises à jour, sécurité…).
 - **Commandes rapides** : « allume la lumière du salon » exécuté sans appeler l'IA (gratuit et instantané).
 - **Mode conversation** : parler à l'assistant et l'entendre répondre.
 
