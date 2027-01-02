@@ -19,6 +19,19 @@ pluginId: MyVaillant
 
 >*Liste non-exhaustive. Les changements mineurs et/ou corrections de bugs ne figurent pas forcément ici.*
 
+### Version 02/01/2027 (bêta)
+
+* **Jeedom 4.4 minimum** : le plugin demande maintenant Jeedom 4.4 ou plus récent.
+* **Régulateurs VRC700** : la synchronisation fonctionne de nouveau, avec les commandes de zone ; mode « Confort » ajouté ; refroidissement réglable sur 1 à 99 jours ; consigne d'eau chaude au demi-degré. Vos retours sont les bienvenus sur ces régulateurs.
+* **Pompes à chaleur** : le COP (chauffage et eau chaude) est calculé une fois par jour pour la veille ; une alerte de COP faible et son seuil se règlent dans la configuration du plugin ; la ventilation ne fausse plus le COP ; les installations à plusieurs pompes à chaleur sont prises en compte.
+* **Énergie** : les jours manqués (box éteinte, service Vaillant indisponible) sont rattrapés sur une semaine ; le coût annuel porte sur 12 mois complets.
+* **Plusieurs installations sur un même compte** : chacune garde ses équipements et son type de régulateur ; si l'une ne répond pas, les autres sont quand même synchronisées et le message indique laquelle manque.
+* **Absence et dates** : l'absence est bien enregistrée par l'installation ; les heures de début et de fin (absence, refroidissement, dérogation) sont justes, été comme hiver.
+* **Réglages respectés** : les minimum et maximum des curseurs que vous avez modifiés sont conservés à la synchronisation ; les durées par défaut de la page de l'équipement sont appliquées ; la virgule est acceptée dans les températures.
+* **Valeurs affichées** : une mesure absente n'est plus enregistrée à 0 ; en mode Auto, la consigne affichée est la bonne en dehors des plages horaires ; une alarme en cours n'est plus effacée quand la lecture échoue.
+* **Connexion** : moins de déconnexions, et une pause automatique si Vaillant refuse les identifiants.
+* **Traductions** : textes manquants ajoutés et erreurs corrigées dans les 5 langues.
+
 ### Version 20/12/2026
 
 * **EEBUS (avec le plugin eebus)** : le plugin eebus peut, grâce à MyVaillant, activer EEBUS sur la passerelle et approuver ou retirer Jeedom comme appareil de confiance, sans passer par l'application myVAILLANT ou MiGo Link.
